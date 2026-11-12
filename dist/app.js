@@ -3,6 +3,7 @@ import {deviceProfile, cameraInView, initVisibleMotion} from './performance.js?v
 import {initDesk} from './desk.js?v=responsive1';
 import { initGallery } from './gallery.js?v=responsive1';
 import { initPersonal } from './personal.js?v=responsive1';
+import { initCertifications } from './certifications.js?v=responsive1';
 import { portfolio, lensSets } from './content.js?v=responsive1';
 import { initLensGallery } from './lens-gallery.js?v=responsive1';
 import { bootLoader } from './boot-loader.js?v=responsive1';
@@ -40,6 +41,7 @@ addEventListener('keydown', e => { if (e.key==='Tab') hideCursor(); });
 finePointer.addEventListener('change', hideCursor);
 const {openPhoto}=initGallery({photos:portfolio.photos,cursor,hideCursor});
 initPersonal();
+  initCertifications();
 $('#grade-slider').addEventListener('input', e => {
   $('#compare').style.setProperty('--split', `${e.target.value}%`);
   e.target.setAttribute('aria-valuetext', `${100-Number(e.target.value)} percent color treatment revealed`);

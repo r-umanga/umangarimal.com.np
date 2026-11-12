@@ -316,6 +316,96 @@ export const photos = [
     "alt": "A smiling woman leaning around a dark carved wooden pillar, with warm sunlight behind her.",
     "lens": null,
     "note": "Portrait shoot"
+  },
+  {
+    "id": "wings-detail-1",
+    "title": "Wings, details I",
+    "category": "nature",
+    "categoryLabel": "Nature",
+    "src": "photos/gallery/wings-detail-1.webp",
+    "thumb": "photos/gallery/thumbnails/wings-detail-1-small.webp",
+    "width": 900,
+    "height": 1599,
+    "thumbWidth": 506,
+    "thumbHeight": 900,
+    "alt": "Close-up detail of a bird's wing feathers.",
+    "lens": "tele-55-250",
+    "note": "EF-S 55–250mm"
+  },
+  {
+    "id": "wings-detail-2",
+    "title": "Wings, details II",
+    "category": "nature",
+    "categoryLabel": "Nature",
+    "src": "photos/gallery/wings-detail-2.webp",
+    "thumb": "photos/gallery/thumbnails/wings-detail-2-small.webp",
+    "width": 844,
+    "height": 1500,
+    "thumbWidth": 506,
+    "thumbHeight": 900,
+    "alt": "Detailed texture of bird feathers in soft light.",
+    "lens": "tele-55-250",
+    "note": "EF-S 55–250mm"
+  },
+  {
+    "id": "wings-of-grandeur",
+    "title": "Wings of grandeur",
+    "category": "nature",
+    "categoryLabel": "Nature",
+    "src": "photos/gallery/wings-of-grandeur.webp",
+    "thumb": "photos/gallery/thumbnails/wings-of-grandeur-small.webp",
+    "width": 1280,
+    "height": 1600,
+    "thumbWidth": 720,
+    "thumbHeight": 900,
+    "alt": "A large bird with wings spread, captured in natural light.",
+    "lens": "tele-55-250",
+    "note": "EF-S 55–250mm"
+  },
+  {
+    "id": "wings-close-up",
+    "title": "Wings, close up",
+    "category": "nature",
+    "categoryLabel": "Nature",
+    "src": "photos/gallery/wings-close-up.webp",
+    "thumb": "photos/gallery/thumbnails/wings-close-up-small.webp",
+    "width": 1280,
+    "height": 1599,
+    "thumbWidth": 720,
+    "thumbHeight": 899,
+    "alt": "A bird photographed from close range, wing details visible.",
+    "lens": "tele-55-250",
+    "note": "EF-S 55–250mm"
+  },
+  {
+    "id": "wings-spread",
+    "title": "Wings spread",
+    "category": "nature",
+    "categoryLabel": "Nature",
+    "src": "photos/gallery/wings-spread.webp",
+    "thumb": "photos/gallery/thumbnails/wings-spread-small.webp",
+    "width": 900,
+    "height": 1600,
+    "thumbWidth": 506,
+    "thumbHeight": 900,
+    "alt": "A bird with wings fully spread against an open background.",
+    "lens": "tele-55-250",
+    "note": "EF-S 55–250mm"
+  },
+  {
+    "id": "wings-grandeur-detail",
+    "title": "Grandeur in detail",
+    "category": "nature",
+    "categoryLabel": "Nature",
+    "src": "photos/gallery/wings-grandeur-detail.webp",
+    "thumb": "photos/gallery/thumbnails/wings-grandeur-detail-small.webp",
+    "width": 1440,
+    "height": 1800,
+    "thumbWidth": 720,
+    "thumbHeight": 900,
+    "alt": "A striking bird portrait showing grandeur and fine feather detail.",
+    "lens": "tele-55-250",
+    "note": "EF-S 55–250mm"
   }
 ];
 export const portfolio = {
@@ -339,3 +429,39 @@ export const projects = [
 
 // Published stories; browser drafts can be exported from the photo-story editor.
 export const photoStories = {};
+
+export const certifications = [
+  {
+    id: 'cert-chatgpt-101',
+    title: 'ChatGPT 101: What is ChatGPT?',
+    issuer: 'Simplilearn',
+    date: 'November 2026',
+    image: 'photos/certs/cert-chatgpt-101.webp',
+    alt: 'Certificate of completion for ChatGPT 101 — What is ChatGPT, issued November 2026'
+  },
+  {
+    id: 'cert-google-vids',
+    title: 'Create Engaging Video with Google Vids',
+    issuer: 'Simplilearn',
+    date: 'November 2026',
+    image: 'photos/certs/cert-google-vids.webp',
+    alt: 'Certificate of completion for Create Engaging Video with Google Vids, issued November 2026'
+  },
+  {
+    id: 'cert-github-copilot',
+    title: 'GitHub Copilot Fundamentals',
+    issuer: 'Simplilearn',
+    date: 'November 2026',
+    image: 'photos/certs/cert-github-copilot.webp',
+    alt: 'Certificate of completion for GitHub Copilot Fundamentals, issued November 2026'
+  },
+  {
+    id: 'cert-claude-code',
+    title: 'Claude Code in Action',
+    issuer: 'Anthropic / Claude Academy',
+    date: 'November 2026',
+    image: 'photos/certs/cert-claude-code.webp',
+    alt: 'Claude Code in Action badge certificate from Anthropic Claude Academy, November 2026'
+  }
+];
+

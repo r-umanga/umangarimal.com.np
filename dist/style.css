@@ -183,3 +183,36 @@ html.booting,html.booting body{overflow:hidden}.brand-loader{position:fixed;inse
 @media(max-width:380px){.hero-camera-space{left:35%;width:62%;top:490px;height:190px}.kit-camera-space{left:18%;width:48%;height:170px;top:58px}.kit-lens-space{top:88px;height:110px}.parked-lens-label{font-size:7px}}
 @media(max-height:600px) and (min-width:701px){.hero-camera-space{top:170px;height:270px}.hero-sticky{min-height:790px}.kit-camera-space{height:230px}.kit-lens-space{height:145px}.kit-sticky{min-height:950px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:950px){.hero-camera-space{left:58%;top:170px;width:34%;height:200px}.hero-title{width:53%;left:5%;top:85px}.hero-title h1{font-size:74px}.hero-role,.hero-description{max-width:95%}.photo-one{top:410px}.hero-sticky{min-height:850px}}
+
+
+/* ===== CERTIFICATIONS SECTION ===== */
+.certifications{padding:90px 0 70px;background:var(--paper)}
+.certifications-header{margin-bottom:48px}
+.certifications-header h2{margin-bottom:14px}
+.certifications-header>p{font-size:15px;max-width:420px}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px}
+.cert-card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px #192c420a;transition:box-shadow .3s,transform .3s}
+.cert-card:hover{box-shadow:0 8px 28px #192c421a;transform:translateY(-3px)}
+.cert-image-link{position:relative;display:block;overflow:hidden;background:#f0ede4}
+.cert-image{width:100%;aspect-ratio:1684/1191;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cert-image-link:hover .cert-image{transform:scale(1.03)}
+.cert-zoom{position:absolute;bottom:12px;right:12px;background:var(--ink);color:var(--paper);font:11px var(--mono);padding:5px 10px;border-radius:20px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.cert-image-link:hover .cert-zoom,.cert-image-link:focus-visible .cert-zoom{opacity:1;transform:none}
+.cert-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cert-body .meta{font-size:10px;color:var(--orange)}
+.cert-body h3{font-size:17px;line-height:1.3;letter-spacing:-.025em;font-weight:600;color:var(--ink)}
+.cert-date{font:11px var(--mono);color:var(--muted);margin-top:4px}
+@media(max-width:700px){.certifications{padding:55px 0 45px}.certifications-header{margin-bottom:30px}.cert-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}.cert-body h3{font-size:15px}}
+
+/* ===== PROFESSIONAL POLISH ===== */
+/* Smoother hover on nav links */
+nav a{transition:color .2s}
+/* Better archive bar without filters */
+.archive-bar{padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:4px}
+.archive-frame-count{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+/* Slightly more breathing room on photo captions */
+.photo-caption{padding-top:14px}
+/* Certifications nav link underline colour accent */
+nav a[href="#certifications"]:hover{color:var(--orange)}
+/* Subtle section divider before certifications */
+.certifications{border-top:1px solid var(--line)}

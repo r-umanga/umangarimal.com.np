@@ -7,6 +7,7 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
  const stories=initPhotoStories({photos,lightbox:dialog});
  let filtered=photos.map((_,i)=>i),order=[],collection=photos,active=0,lastFocus=null,touch=null;
  const buttons=[...document.querySelectorAll('[data-filter]')];
+ // Category filters removed: show all photos in one unified gallery.
  photos.forEach((photo,index)=>{
   const card=document.createElement('article');card.id='frame-'+photo.id;card.className='photo-card';card.dataset.category=photo.category;card.dataset.number=String(index+1).padStart(2,'0');
   const button=document.createElement('button');button.type='button';button.className='photo-button';button.setAttribute('aria-label',`Open ${photo.title}`);
@@ -19,13 +20,13 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
  initFlipbook({photos,onOpen:(index,list)=>openPhoto(index,[...list])});
  function filter(category){
   filtered=photos.map((_,i)=>i).filter(i=>category==='all'||photos[i].category===category);
-  buttons.forEach(b=>{const selected=b.dataset.filter===category;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
+  // No filter buttons.
   if($('.archive-total'))$('.archive-total').textContent=String(filtered.length).padStart(2,'0');
   $('.gallery-count').textContent=`${filtered.length} photographs in this collection`;
   $('.archive-bar>.meta').textContent=`${String(filtered.length).padStart(2,'0')} FRAMES`;
   orbit.filter(filtered);
  }
- buttons.forEach(b=>{b.hidden=b.dataset.filter!=='all'&&!photos.some(p=>p.category===b.dataset.filter);b.addEventListener('click',()=>filter(b.dataset.filter));});filter('all');
+ filter('all');
  function show(index){
   const photo=collection[index];if(!photo)return;active=index;stories.show(photo);image.alt=photo.alt||photo.title;image.src=photo.src;
   $('#lightbox-title').textContent=photo.title;$('#lightbox-note').textContent=photo.note||'';count.textContent=`${order.indexOf(index)+1} / ${order.length}`;
