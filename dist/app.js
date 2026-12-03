@@ -1,21 +1,21 @@
-import {cameraLayout} from './camera-layout.js?v=responsive1';
-import {deviceProfile, cameraInView, initVisibleMotion} from './performance.js?v=responsive1';
-import {initDesk} from './desk.js?v=responsive1';
-import { initGallery } from './gallery.js?v=responsive1';
-import { initPersonal } from './personal.js?v=responsive1';
-import { initCertifications } from './certifications.js?v=responsive1';
-import { portfolio, lensSets } from './content.js?v=responsive1';
-import { initLensGallery } from './lens-gallery.js?v=responsive1';
-import { bootLoader } from './boot-loader.js?v=responsive1';
-import { createCameraRig, smooth } from './camera-rig.js?v=responsive1';
-import { cameraPose } from './camera-motion.js?v=responsive1';
+import {cameraLayout} from './camera-layout.js?v=cosmic2026v';
+import {deviceProfile, cameraInView, initVisibleMotion} from './performance.js?v=cosmic2026v';
+import {initDesk} from './desk.js?v=cosmic2026v';
+import { initGallery } from './gallery.js?v=cosmic2026v';
+import { initPersonal, initScriptCycling, initBookingModal, initSiteNavigation } from './personal.js?v=cosmic2026v';
+import { initCertifications } from './certifications.js?v=cosmic2026v';
+import { portfolio, lensSets } from './content.js?v=cosmic2026v';
+import { initLensGallery } from './lens-gallery.js?v=cosmic2026v';
+import { bootLoader } from './boot-loader.js?v=cosmic2026v';
+import { createCameraRig, smooth } from './camera-rig.js?v=cosmic2026v';
+import { cameraPose } from './camera-motion.js?v=cosmic2026v';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 // The owner explicitly chose always-on motion on October 2.
 const reduced=false;
 let rendererUpdate = () => {};
 const loader = $('.brand-loader');
-const boot=bootLoader(loader,{minimum:reduced?0:2000});
+const boot=bootLoader(loader,{minimum:reduced?0:1550});
 boot.progress(.05);
 let cameraRig;
 let cameraReady;
@@ -24,13 +24,17 @@ initVisibleMotion();
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
 function hideCursor() { document.documentElement.classList.remove('cursor-enabled'); cursor.classList.remove('tracking','engaged','pressed'); }
 addEventListener('pointermove', e => {
-  if (reduced || !finePointer.matches || e.pointerType === 'touch' || e.target.closest?.('input:not([type=range]),textarea,select,#video-modal,#photo-book,#photo-story-editor')) { hideCursor(); return; }
+  const isInput = e.target instanceof Element && e.target.matches('input:not([type=range]), textarea:not([readonly]), select');
+  if (reduced || !finePointer.matches || e.pointerType === 'touch' || isInput || e.target.closest?.('#video-modal,#photo-book')) {
+    hideCursor();
+    return;
+  }
   document.documentElement.classList.add('cursor-enabled');
   cursor.classList.add('tracking');
   cursor.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
-  const target = e.target instanceof Element ? e.target.closest('a,button,summary,input[type="range"],.lens-swipe-surface') : null;
+  const target = e.target instanceof Element ? e.target.closest('a,button,summary,input[type="range"],.lens-swipe-surface,.chip-btn,.booking-service-card') : null;
   cursor.classList.toggle('engaged', !!target);
-  cursor.querySelector('span').textContent = target?.matches('input,.lens-swipe-surface') ? 'DRAG' : target?.matches('.photo-button') ? 'VIEW' : target?.matches('summary') ? 'READ' : target ? 'OPEN' : '';
+  cursor.querySelector('span').textContent = target?.matches('input,.lens-swipe-surface') ? 'DRAG' : target?.matches('.photo-button') ? 'VIEW' : target?.matches('.chip-btn,.booking-service-card') ? 'SELECT' : target?.matches('summary') ? 'READ' : target ? 'OPEN' : '';
 }, {passive:true});
 addEventListener('pointerdown', e => { if (e.pointerType==='touch') hideCursor(); else cursor.classList.add('pressed'); }, {passive:true});
 addEventListener('pointerup', () => cursor.classList.remove('pressed'), {passive:true});
@@ -42,6 +46,9 @@ finePointer.addEventListener('change', hideCursor);
 const {openPhoto}=initGallery({photos:portfolio.photos,cursor,hideCursor});
 initPersonal();
   initCertifications();
+  initScriptCycling();
+  initBookingModal();
+  initSiteNavigation();
 $('#grade-slider').addEventListener('input', e => {
   $('#compare').style.setProperty('--split', `${e.target.value}%`);
   e.target.setAttribute('aria-valuetext', `${100-Number(e.target.value)} percent color treatment revealed`);
@@ -100,7 +107,7 @@ async function initCamera() {
     stage.dataset.renderer='webgl';
    }catch(error){renderer?.dispose();gl=null;console.warn('Using the camera turntable fallback',error);}
   }
-  if(!gl){const {turntableRenderer}=await import('./turntable-camera.js?v=responsive1');renderer=await turntableRenderer(THREE);stage.dataset.renderer='turntable';}
+  if(!gl){const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026');renderer=await turntableRenderer(THREE);stage.dataset.renderer='turntable';}
   boot.progress(.85,'Setting the light');
   renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   stage.append(renderer.domElement);
@@ -144,7 +151,13 @@ async function initCamera() {
    if(gl&&!force&&performance.now()-drawStart>24){if(++slowFrames>=12&&quality>.65){quality=Math.max(.65,quality-.15);sizeDirty=true;slowFrames=0;}}else slowFrames=Math.max(0,slowFrames-1);
    stage.classList.remove('camera-suspended');stage.dataset.renderState='active';
    stage.dataset.lens=String(cameraRig.selected);stage.dataset.exchanging=String(cameraRig.busy);
-   if(!reduced||cameraRig.busy)requestRender();
+   const hasMotion = cameraRig.busy ||
+     Math.abs(mx - px) > 0.001 ||
+     Math.abs(my - py) > 0.001 ||
+     Math.abs(rendered.x - pose.x) > 0.001 ||
+     Math.abs(rendered.y - pose.y) > 0.001 ||
+     Math.abs(rendered.turn - pose.turn) > 0.001;
+   if(hasMotion) requestRender();
   }
   function requestRender(){if(!allowed()){suspend();return;}if(!raf)raf=requestAnimationFrame(draw);}
   rendererUpdate=requestRender;
@@ -161,7 +174,7 @@ async function initCamera() {
   }catch(error){
    if(!gl)throw error;
    renderer.domElement.remove();renderer.dispose();gl=null;
-   const {turntableRenderer}=await import('./turntable-camera.js?v=responsive1');renderer=await turntableRenderer(THREE);
+   const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026');renderer=await turntableRenderer(THREE);
    renderer.setPixelRatio(1);stage.append(renderer.domElement);stage.dataset.renderer='turntable';width=0;height=0;sizeDirty=true;
    if(raf){cancelAnimationFrame(raf);raf=0;}draw(performance.now(),true);
   }

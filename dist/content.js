@@ -412,8 +412,8 @@ export const portfolio = {
  portrait:'photos/about/umanga-rimal-portrait-gray.webp',
  portraitAlt:'Umanga Rimal wearing a pale gray suit and plaid tie against a blue studio backdrop',
  photos,
- contact:{email:'r.umanga@outlook.com',instagram:'https://www.instagram.com/r.umanga_/',github:'https://github.com/r-umanga',linkedin:null},
- knowbit:{description:'An API-powered chatbot and image generator I built in Class 9.',url:'https://knowbit.netlify.app'},
+ contact:{email:'r.umanga@outlook.com',instagram:'https://www.instagram.com/r.umanga_/',github:'https://github.com/r-umanga',whatsapp:'https://wa.me/9779712065867?text=Hi%20Umanga!%20I%20saw%20your%20portfolio%20website%20and%20would%20love%20to%20discuss%20a%20project%20/%20shoot%20with%20you.',phone:'+977 9712065867',linkedin:null},
+ knowbit:{description:'An API-powered intelligent chatbot and image generator.',url:'https://knowbit.netlify.app'},
  videos:[{id:'break-the-pattern',title:'Break the pattern',description:'A short reel about breaking routine, with a look inside the edit.',src:'assets/work/break-the-pattern.mp4',poster:'photos/reel/break-the-pattern-poster.webp',duration:'0:16'}]
 };
 export const lensSets = [
@@ -422,9 +422,9 @@ export const lensSets = [
 ];
 // Unknown project details stay absent until confirmed by Umanga.
 export const projects = [
- {id:'knowbit',title:'Knowbit AI',label:'AI / BUILT IN CLASS 9',description:'An API-powered chatbot and image generator I built in Class 9.',built:'A chat interface and image-generation feature connected to external AI APIs.',tools:['Chatbot APIs','Image-generation APIs'],url:'https://knowbit.netlify.app',linkLabel:'Visit Knowbit AI'},
- {id:'portfolio',title:'This portfolio',label:'PHOTOGRAPHY / DESIGN / DEVELOPMENT',description:'A personal home for my photographs, films and experiments.',built:'A scroll-driven camera with interchangeable lenses, photo galleries, a reel player and a color comparison.',tools:['HTML','CSS','JavaScript','Three.js'],url:'#home',linkLabel:'Explore this portfolio'},
- {id:'qna',title:'QnA Book',label:'STUDENT PROJECT',description:'A social platform where Class 10 students connect, share problems and help each other find solutions.',built:'A post-and-comment system for sharing questions and discussing answers.',tools:[],url:'https://preview--qna-book.lovable.app/?__lovable_sha=b8e49b60',linkLabel:'Open QnA Book preview'}
+ {id:'knowbit',title:'Knowbit AI',label:'AI / WEB APPLICATION',domain:'knowbit.netlify.app',preview:'photos/projects/knowbit.webp',previewBg:'#e6fbf0',description:'An API-powered intelligent chatbot and image generator built for fast everyday workflows.',built:'A chat interface and image-generation feature connected to external AI APIs.',tools:['Chatbot APIs','Image-generation APIs'],url:'https://knowbit.netlify.app',linkLabel:'Visit Knowbit AI'},
+ {id:'portfolio',title:'This portfolio',label:'PHOTOGRAPHY / DESIGN / DEVELOPMENT',domain:'umangarimal.com.np',preview:'photos/projects/portfolio.webp',previewBg:'#060811',description:'A personal home for my photographs, films and experiments.',built:'A scroll-driven camera with interchangeable lenses, photo galleries, a reel player and a color comparison.',tools:['HTML','CSS','JavaScript','Three.js'],url:'#home',linkLabel:'Explore this portfolio'},
+ {id:'qna',title:'QnA Book',label:'STUDENT PLATFORM · IN DEVELOPMENT',domain:'qna-book.lovable.app',preview:'photos/projects/qna.webp',previewBg:'#f8fafc',underConstruction:true,description:'A social learning platform for SEE students to ask questions, connect and help each other grow — currently under construction.',built:'A post-and-comment system for sharing questions and discussing answers.',tools:['React','Social Q&A','Under Construction'],url:'https://preview--qna-book.lovable.app/?__lovable_sha=b8e49b60',linkLabel:'Preview work-in-progress'}
 ];
 
 // Published stories; browser drafts can be exported from the photo-story editor.
@@ -465,3 +465,11 @@ export const certifications = [
   }
 ];
 
+
+export const contact = {
+  email: 'r.umanga@outlook.com',
+  instagram: 'https://www.instagram.com/r.umanga_/',
+  github: 'https://github.com/r-umanga',
+  phone: '+977 9712065867',
+  whatsapp: 'https://wa.me/9779712065867'
+};

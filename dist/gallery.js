@@ -1,11 +1,9 @@
-import {initPhotoStories} from './photo-stories.js?v=responsive1';
-import {initOrbit} from './orbit-gallery.js?v=responsive1';
-import {initFlipbook} from './flipbook.js?v=responsive1';
+import {initOrbit} from './orbit-gallery.js?v=cosmic2026v';
+import {initFlipbook} from './flipbook.js?v=cosmic2026v';
 export function initGallery({photos,cursor,hideCursor=()=>{}}){
  const $=s=>document.querySelector(s),grid=$('#photo-grid'),dialog=$('#lightbox');
  const image=dialog.querySelector('.lightbox-photo img'),count=$('#lightbox-count');
- const stories=initPhotoStories({photos,lightbox:dialog});
- let filtered=photos.map((_,i)=>i),order=[],collection=photos,active=0,lastFocus=null,touch=null;
+  let filtered=photos.map((_,i)=>i),order=[],collection=photos,active=0,lastFocus=null,touch=null;
  const buttons=[...document.querySelectorAll('[data-filter]')];
  // Category filters removed: show all photos in one unified gallery.
  photos.forEach((photo,index)=>{
@@ -28,7 +26,7 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
  }
  filter('all');
  function show(index){
-  const photo=collection[index];if(!photo)return;active=index;stories.show(photo);image.alt=photo.alt||photo.title;image.src=photo.src;
+  const photo=collection[index];if(!photo)return;active=index;image.alt=photo.alt||photo.title;image.src=photo.src;
   $('#lightbox-title').textContent=photo.title;$('#lightbox-note').textContent=photo.note||'';count.textContent=`${order.indexOf(index)+1} / ${order.length}`;
   dialog.querySelectorAll('.prev-photo,.next-photo').forEach(b=>{b.disabled=order.length<2;});
  }

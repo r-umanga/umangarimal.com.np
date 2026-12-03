@@ -1,47 +1,587 @@
-export function initFlipbook({photos,onOpen}){
- const dialog=document.querySelector('#photo-book'),stage=dialog.querySelector('.album-stage'),spread=dialog.querySelector('.album-spread'),label=dialog.querySelector('[data-album-count]');
- const cover=dialog.querySelector('[data-album-cover]');let covered=true;
- const compact=matchMedia('(max-width:700px)');
- const pageCount=Math.ceil(photos.length/2);let page=0,stride=compact.matches?1:2,busy=false,finish=null,timer=0,lastFocus=null,touch=null,suppressUntil=0;
- const prev=dialog.querySelector('[data-album-prev]'),next=dialog.querySelector('[data-album-next]');
- function makePage(number){const leaf=document.createElement('div');leaf.className='album-page';leaf.dataset.page=number;leaf.dataset.side=number%2?'right':'left';const running=document.createElement('span');running.className='album-running-head';running.textContent=number%2?'UMANGA RIMAL / NEPAL':'LIFE, OBSERVED.';running.setAttribute('aria-hidden','true');leaf.append(running);const items=photos.slice(number*2,number*2+2);if(items.length===1)leaf.classList.add('album-page-single');else if(items.every(p=>p.width/p.height<=1.15))leaf.classList.add('album-page-portraits');
-  items.forEach((photo,slot)=>{const figure=document.createElement('figure'),button=document.createElement('button'),img=new Image(),caption=document.createElement('figcaption');button.type='button';button.className='album-photo';button.dataset.photoIndex=number*2+slot;button.setAttribute('aria-label',`Open ${photo.title}`);img.src=photo.thumb||photo.src;img.alt=photo.alt;img.width=photo.thumbWidth||600;img.height=photo.thumbHeight||900;img.decoding='async';img.loading='eager';caption.textContent=`${String(number*2+slot+1).padStart(2,'0')} / ${photo.title}`;button.append(img);figure.append(button,caption);leaf.append(figure);});const folio=document.createElement('span');folio.className='album-folio';folio.textContent=String(number+1).padStart(2,'0');leaf.append(folio);return leaf;}
- function currentPages(){return Array.from({length:stride},(_,i)=>makePage(page+i));}
- function controls(){prev.disabled=busy||covered||page===0;next.disabled=busy||(!covered&&page+stride>=pageCount);next.textContent=covered?'Open book':'Next';label.textContent=`${stride===1?'Page':'Pages'} ${page+1}${stride===2?'–'+Math.min(page+2,pageCount):''} / ${pageCount}`;dialog.querySelector('[data-album-edge-prev]').disabled=prev.disabled;dialog.querySelector('[data-album-edge-next]').disabled=next.disabled;if(covered)label.textContent=`${photos.length} photographs · Volume 01`;stage.setAttribute('aria-busy',String(busy));}
- function render(){spread.replaceChildren(...currentPages());spread.inert=covered;
-  // Keep a visible paper block on both sides, shifting its thickness as pages turn.
-  const progress=page/Math.max(1,pageCount-stride);
-  stage.style.setProperty('--stack-left',`${3+Math.round(progress*6)}px`);
-  stage.style.setProperty('--stack-right',`${9-Math.round(progress*6)}px`);controls();}
- function coverRest(){return compact.matches?'translateX(0) rotateY(-4deg) rotateZ(-1deg)':'translateX(-50%) rotateY(-7deg) rotateZ(-1deg)';}
- function openCover(){if(!covered||busy)return;busy=true;controls();dialog.classList.add('album-opening');let animation=null;const finalTransform='translateX(0) rotateY(-180deg)';
-  finish=()=>{if(!busy)return;clearTimeout(timer);animation?.cancel();covered=false;busy=false;finish=null;cover.hidden=true;dialog.classList.remove('album-covered','album-opening');spread.inert=false;controls();spread.querySelector('button')?.focus();};
-  if(typeof cover.animate==='function'){animation=cover.animate([{transform:coverRest()},{transform:finalTransform}],{duration:850,easing:'cubic-bezier(.4,.05,.2,1)',fill:'forwards'});animation.finished?.catch(()=>{});animation.onfinish=()=>finish?.();}else{cover.style.transition='transform 850ms cubic-bezier(.4,.05,.2,1)';requestAnimationFrame(()=>cover.style.transform=finalTransform);}timer=setTimeout(()=>finish?.(),950);
- }
- cover.addEventListener('click',openCover);
- function turn(direction){if(busy)return;if(covered){if(direction>0)openCover();return;}const dest=Math.max(0,Math.min(Math.floor((pageCount-1)/stride)*stride,page+direction*stride));if(dest===page)return;
-  busy=true;controls();const old=[...spread.children],incoming=Array.from({length:stride},(_,i)=>makePage(dest+i));const sheet=document.createElement('div');sheet.className='album-turn-sheet '+(direction>0?'turn-next':'turn-prev');sheet.setAttribute('aria-hidden','true');sheet.inert=true;
-  const front=document.createElement('div'),back=document.createElement('div');front.className='album-face album-face-front';back.className='album-face album-face-back';
-  if(stride===2){front.append((direction>0?old[1]:old[0]).cloneNode(true));back.append((direction>0?incoming[0]:incoming[1]).cloneNode(true));spread.replaceChildren(...(direction>0?[old[0],incoming[1]]:[incoming[0],old[1]]));}else{front.append(old[0].cloneNode(true));back.append(incoming[0].cloneNode(true));spread.replaceChildren(incoming[0]);}
-  sheet.append(front,back);stage.append(sheet);spread.inert=true;
-  const shadow=document.createElement('div');shadow.className='album-turn-shadow '+(direction>0?'shadow-next':'shadow-prev');shadow.setAttribute('aria-hidden','true');stage.append(shadow);let shadowAnimation=null;
-  if(typeof shadow.animate==='function'){shadowAnimation=shadow.animate([{opacity:0,transform:'scaleX(.1)'},{opacity:.4,transform:'scaleX(.8)',offset:.48},{opacity:0,transform:'scaleX(.12)'}],{duration:720,easing:'ease-in-out'});shadowAnimation.finished?.catch(()=>{});}
-  let animation=null;finish=()=>{if(!busy)return;clearTimeout(timer);animation?.cancel();shadowAnimation?.cancel();shadow.remove();sheet.remove();spread.inert=false;page=dest;busy=false;finish=null;render();};sheet.addEventListener('animationend',()=>finish?.(),{once:true});const finalTurn=direction>0?'rotateY(-180deg)':'rotateY(180deg)';if(typeof sheet.animate==='function'){animation=sheet.animate([{transform:'rotateY(0deg)'},{transform:`rotateY(${direction>0?-82:82}deg) skewY(${direction>0?-1.5:1.5}deg)`,offset:.48},{transform:finalTurn}],{duration:720,easing:'cubic-bezier(.4,.05,.2,1)',fill:'forwards'});animation.finished?.catch(()=>{});animation.onfinish=()=>finish?.();}else{sheet.style.transition='transform 720ms cubic-bezier(.4,.05,.2,1)';requestAnimationFrame(()=>sheet.style.transform=finalTurn);}timer=setTimeout(()=>finish?.(),820);
- }
- prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
- stage.addEventListener('click',e=>{if(covered||Date.now()<suppressUntil||busy)return;const button=e.target.closest('[data-photo-index]');if(button)onOpen(Number(button.dataset.photoIndex),photos);});
- dialog.querySelector('[data-album-close]').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1);}});
- dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- let pointer=null;
- stage.addEventListener('pointerdown',e=>{if(e.button!==0||busy||covered||e.target.closest('.album-edge'))return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};});
- stage.addEventListener('pointermove',e=>{if(!pointer||e.pointerId!==pointer.id)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(!pointer.moved&&Math.abs(dy)>15&&Math.abs(dy)>Math.abs(dx)){pointer=null;return;}if(Math.abs(dx)>8){pointer.moved=true;stage.setPointerCapture?.(e.pointerId);stage.classList.add('album-dragging');}});
- stage.addEventListener('pointerup',e=>{if(!pointer||e.pointerId!==pointer.id)return;const dx=e.clientX-pointer.x,moved=pointer.moved;pointer=null;stage.classList.remove('album-dragging');if(stage.hasPointerCapture?.(e.pointerId))stage.releasePointerCapture(e.pointerId);if(moved){suppressUntil=Date.now()+500;if(Math.abs(dx)>40)turn(dx<0?1:-1);}});
- stage.addEventListener('pointercancel',()=>{pointer=null;stage.classList.remove('album-dragging');});stage.addEventListener('dragstart',e=>e.preventDefault());
- dialog.querySelector('[data-album-edge-prev]').addEventListener('click',()=>turn(-1));dialog.querySelector('[data-album-edge-next]').addEventListener('click',()=>turn(1));
- dialog.addEventListener('close',()=>{finish?.();touch=null;document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'));lastFocus?.focus();});
- compact.addEventListener('change',()=>{finish?.();stride=compact.matches?1:2;page=Math.floor(page/stride)*stride;if(dialog.open)render();});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)finish?.();});
- document.querySelector('[data-open-book]').addEventListener('click',()=>{lastFocus=document.activeElement;page=0;covered=true;cover.hidden=false;cover.style.transform='';cover.style.transition='';dialog.classList.add('album-covered');render();dialog.showModal();document.body.classList.add('modal-open');cover.focus();});
- return {turn};
+// Interactive 3D Drag & Animated Page-Turn Photobook (#photo-book)
+// Supports real-time pointer/touch drag peeling in 3D, button/keyboard flips,
+// 3D cover swing, closing colophon, and click-to-lightbox inspection.
+
+export function initFlipbook({ photos, onOpen }) {
+  const dialog = document.querySelector('#photo-book');
+  if (!dialog) return;
+
+  const stage = dialog.querySelector('.album-stage');
+  const spread = dialog.querySelector('.album-spread');
+  const label = dialog.querySelector('[data-album-count]');
+  const cover = dialog.querySelector('[data-album-cover]');
+  const prev = dialog.querySelector('[data-album-prev]');
+  const next = dialog.querySelector('[data-album-next]');
+  const edgePrev = dialog.querySelector('[data-album-edge-prev]');
+  const edgeNext = dialog.querySelector('[data-album-edge-next]');
+  const closeBtn = dialog.querySelector('[data-album-close]');
+  const toCoverBtn = dialog.querySelector('[data-album-tocover]');
+
+  const totalPhotos = photos.length;
+  const compact = matchMedia('(max-width:760px)');
+  let stride = compact.matches ? 1 : 2;
+  const pageCount = totalPhotos;
+  let page = 0;
+  let covered = true;
+  let busy = false;
+  let animFrame = 0;
+  let suppressClickUntil = 0;
+  let activeTurn = null;
+  let activeDrag = null;
+  let lastFocus = null;
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+  }
+
+  function maxStartPage() {
+    return Math.floor((pageCount - 1) / stride) * stride;
+  }
+
+  function preloadAround(idx) {
+    for (let offset = 0; offset < 4; offset++) {
+      const p = photos[idx + offset];
+      if (!p) continue;
+      const pre = new Image();
+      pre.src = p.src || p.thumb;
+    }
+  }
+
+  function makeColophonPage(number) {
+    const leaf = document.createElement('div');
+    leaf.className = 'album-page album-page--colophon';
+    leaf.dataset.page = number;
+    leaf.dataset.side = 'right';
+    leaf.innerHTML = `
+      <span class="album-running-head" aria-hidden="true">MONOGRAPH VOL. 01 · END</span>
+      <div class="album-colophon-inner">
+        <span class="meta">END OF ARCHIVE</span>
+        <h3>Life, <em>observed.</em></h3>
+        <p>${totalPhotos} archival frames photographed across Kathmandu &amp; Nepal on Canon EOS 850D (18–55mm &amp; 55–250mm).</p>
+        <div class="album-colophon-sig">Umanga Rimal</div>
+        <button type="button" class="album-colophon-reset" data-colophon-cover>Return to cover ↺</button>
+      </div>
+      <span class="album-folio">${String(number + 1).padStart(2, '0')}</span>
+    `;
+    return leaf;
+  }
+
+  function makePage(number, sideOverride) {
+    const side = sideOverride || (number % 2 ? 'right' : 'left');
+    if (number >= totalPhotos) {
+      return makeColophonPage(number);
+    }
+
+    const photo = photos[number];
+    const leaf = document.createElement('div');
+    leaf.className = 'album-page album-page-single';
+    leaf.dataset.page = number;
+    leaf.dataset.side = side;
+
+    const running = document.createElement('span');
+    running.className = 'album-running-head';
+    running.textContent = side === 'right' ? 'UMANGA RIMAL · KATHMANDU' : 'LIFE, OBSERVED · VOL. 01';
+    running.setAttribute('aria-hidden', 'true');
+    leaf.append(running);
+
+    const figure = document.createElement('figure');
+    const button = document.createElement('button');
+    const frame = document.createElement('span');
+    const img = new Image();
+    const zoomTag = document.createElement('span');
+    const caption = document.createElement('figcaption');
+
+    button.type = 'button';
+    button.className = 'album-photo';
+    button.dataset.photoIndex = number;
+    button.setAttribute('aria-label', `Inspect plate ${number + 1}: ${photo.title}`);
+
+    frame.className = 'album-photo-mat';
+    img.src = photo.src || photo.thumb;
+    img.alt = photo.alt || photo.title;
+    img.width = photo.width || photo.thumbWidth || 1080;
+    img.height = photo.height || photo.thumbHeight || 1350;
+    img.decoding = 'async';
+    img.loading = 'eager';
+    img.draggable = false;
+
+    zoomTag.className = 'album-zoom-pill';
+    zoomTag.setAttribute('aria-hidden', 'true');
+    zoomTag.textContent = 'Inspect ↗';
+
+    frame.append(img, zoomTag);
+    button.append(frame);
+
+    const numStr = String(number + 1).padStart(2, '0');
+    const lensStr = photo.note || (photo.lens === 'tele-55-250' ? 'EF-S 55–250mm' : 'EF-S 18–55mm');
+    caption.innerHTML = `<strong>${numStr} — ${photo.title}</strong><span>${photo.categoryLabel || photo.category} · ${lensStr}</span>`;
+
+    figure.append(button, caption);
+    leaf.append(figure);
+
+    const folio = document.createElement('span');
+    folio.className = 'album-folio';
+    folio.textContent = numStr;
+    leaf.append(folio);
+    return leaf;
+  }
+
+  function currentPages(basePage = page) {
+    if (stride === 1) {
+      return [makePage(basePage, 'right')];
+    }
+    return [makePage(basePage, 'left'), makePage(basePage + 1, 'right')];
+  }
+
+  function controls() {
+    const maxStart = maxStartPage();
+    if (prev) prev.disabled = busy || covered || page === 0;
+    if (next) {
+      next.disabled = busy || (!covered && page >= maxStart);
+      next.textContent = covered ? 'Open book →' : 'Next →';
+    }
+    if (toCoverBtn) toCoverBtn.disabled = busy || covered;
+    if (edgePrev) edgePrev.disabled = prev ? prev.disabled : true;
+    if (edgeNext) edgeNext.disabled = next ? next.disabled : true;
+
+    if (label) {
+      if (covered) {
+        label.textContent = `${totalPhotos} PLATES · COLLECTOR MONOGRAPH`;
+      } else if (stride === 1) {
+        label.textContent = `PLATE ${String(page + 1).padStart(2, '0')} / ${totalPhotos}`;
+      } else {
+        const rightNum = Math.min(page + 2, totalPhotos);
+        const range = rightNum > page + 1
+          ? `${String(page + 1).padStart(2, '0')}–${String(rightNum).padStart(2, '0')}`
+          : String(page + 1).padStart(2, '0');
+        label.textContent = `PLATES ${range} / ${totalPhotos}`;
+      }
+    }
+    if (stage) stage.setAttribute('aria-busy', String(busy));
+  }
+
+  function clearTurnDom() {
+    if (animFrame) {
+      cancelAnimationFrame(animFrame);
+      animFrame = 0;
+    }
+    if (activeTurn) {
+      activeTurn.sheet?.remove();
+      activeTurn.shadow?.remove();
+      activeTurn = null;
+    }
+    stage?.classList.remove('album-dragging');
+  }
+
+  function render() {
+    if (!spread) return;
+    clearTurnDom();
+    spread.replaceChildren(...currentPages());
+    spread.inert = covered;
+    preloadAround(page + stride);
+    controls();
+  }
+
+  // ---- Interactive 3D Cover Swing ----
+  function setCoverProgress(p) {
+    if (!cover) return;
+    const t = clamp(p, 0, 1);
+    const angle = -t * 155;
+    cover.style.transformOrigin = 'left center';
+    cover.style.transform = `translateX(-50%) rotateY(${angle.toFixed(2)}deg)`;
+    cover.style.opacity = String(t > 0.65 ? clamp(1 - (t - 0.65) / 0.35, 0, 1) : 1);
+    if (spread) spread.style.opacity = String(clamp(t * 1.4, 0, 1));
+  }
+
+  function animateCoverTo(target, startP = 0, duration = 420) {
+    if (busy && animFrame) cancelAnimationFrame(animFrame);
+    busy = true;
+    dialog.classList.add('album-opening');
+    if (spread) {
+      spread.inert = false;
+      spread.style.opacity = String(startP);
+    }
+    controls();
+
+    const startTime = performance.now();
+    function step(now) {
+      const elapsed = clamp((now - startTime) / duration, 0, 1);
+      const eased = easeOutCubic(elapsed);
+      const val = startP + (target - startP) * eased;
+      setCoverProgress(val);
+      if (elapsed < 1) {
+        animFrame = requestAnimationFrame(step);
+      } else {
+        animFrame = 0;
+        busy = false;
+        dialog.classList.remove('album-opening', 'album-dragging-cover');
+        if (spread) spread.style.opacity = '';
+        if (target >= 0.99) {
+          covered = false;
+          if (cover) {
+            cover.hidden = true;
+            cover.style.transform = '';
+            cover.style.opacity = '';
+          }
+          dialog.classList.remove('album-covered');
+          render();
+          spread.querySelector('button')?.focus();
+        } else {
+          covered = true;
+          if (cover) {
+            cover.hidden = false;
+            cover.style.transform = '';
+            cover.style.opacity = '1';
+          }
+          dialog.classList.add('album-covered');
+          render();
+        }
+      }
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+
+  function openCover() {
+    if (!covered || busy) return;
+    animateCoverTo(1, 0, 440);
+  }
+
+  function closeToCover() {
+    if (covered || busy) return;
+    busy = true;
+    covered = true;
+    page = 0;
+    if (cover) {
+      cover.hidden = false;
+      cover.style.opacity = '0';
+      cover.style.transform = 'translateX(-50%) rotateY(-120deg)';
+    }
+    dialog.classList.add('album-covered', 'album-opening');
+    controls();
+
+    const startTime = performance.now();
+    function step(now) {
+      const elapsed = clamp((now - startTime) / 380, 0, 1);
+      const val = 1 - easeOutCubic(elapsed);
+      setCoverProgress(val);
+      if (elapsed < 1) {
+        animFrame = requestAnimationFrame(step);
+      } else {
+        animFrame = 0;
+        busy = false;
+        dialog.classList.remove('album-opening');
+        if (cover) {
+          cover.style.transform = '';
+          cover.style.opacity = '1';
+        }
+        if (spread) spread.style.opacity = '';
+        render();
+        cover?.focus();
+      }
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+
+  // ---- Real 3D Flipping Page Sheet Engine ----
+  function beginPageTurn(direction) {
+    if (covered || busy) return null;
+    const dest = clamp(page + direction * stride, 0, maxStartPage());
+    if (dest === page) return null;
+
+    busy = true;
+    controls();
+
+    // Update underlying spread to reveal destination halves underneath the turning sheet
+    if (stride === 2) {
+      if (direction > 0) {
+        // Flipping right -> left: left base stays page, right base reveals dest+1
+        spread.replaceChildren(makePage(page, 'left'), makePage(dest + 1, 'right'));
+      } else {
+        // Flipping left -> right: left base reveals dest, right base stays page+1
+        spread.replaceChildren(makePage(dest, 'left'), makePage(page + 1, 'right'));
+      }
+    } else {
+      // Single-page mobile: Next peels current off dest; Prev lays dest back onto current
+      spread.replaceChildren(makePage(direction > 0 ? dest : page, 'right'));
+    }
+
+    const sheet = document.createElement('div');
+    sheet.className = `album-turn-sheet ${direction > 0 ? 'is-next' : 'is-prev'} ${stride === 1 ? 'is-single' : ''}`;
+
+    const frontFace = document.createElement('div');
+    frontFace.className = 'album-face album-face-front';
+
+    const backFace = document.createElement('div');
+    backFace.className = 'album-face album-face-back';
+
+    if (stride === 2) {
+      if (direction > 0) {
+        frontFace.append(makePage(page + 1, 'right'));
+        backFace.append(makePage(dest, 'left'));
+      } else {
+        frontFace.append(makePage(page, 'left'));
+        backFace.append(makePage(dest + 1, 'right'));
+      }
+    } else {
+      frontFace.append(makePage(direction > 0 ? page : dest, 'right'));
+    }
+
+    const sheen = document.createElement('div');
+    sheen.className = 'album-face-sheen';
+    frontFace.append(sheen);
+
+    const backSheen = document.createElement('div');
+    backSheen.className = 'album-face-sheen';
+    backFace.append(backSheen);
+
+    sheet.append(frontFace, backFace);
+
+    const shadow = document.createElement('div');
+    shadow.className = `album-turn-shadow ${direction > 0 ? 'shadow-next' : 'shadow-prev'}`;
+
+    stage.append(shadow, sheet);
+    preloadAround(dest + stride);
+
+    activeTurn = { direction, dest, sheet, shadow, sheen, backSheen, progress: 0 };
+    return activeTurn;
+  }
+
+  function applyTurnProgress(turnState, p) {
+    if (!turnState) return;
+    const t = clamp(p, 0, 1);
+    turnState.progress = t;
+
+    if (stride === 1) {
+      // Single mobile page sweeps open/closed cleanly in 3D from left spine
+      const angle = turnState.direction > 0 ? -t * 108 : -(1 - t) * 108;
+      const op = turnState.direction > 0
+        ? clamp(1 - Math.max(0, t - 0.55) / 0.45, 0, 1)
+        : clamp(t / 0.35, 0, 1);
+      turnState.sheet.style.transform = `rotateY(${angle.toFixed(2)}deg)`;
+      turnState.sheet.style.opacity = op.toFixed(3);
+      turnState.shadow.style.opacity = String(Math.sin(t * Math.PI) * 0.48);
+      return;
+    }
+
+    const angle = turnState.direction > 0 ? -t * 180 : t * 180;
+    const arcLift = Math.sin(t * Math.PI);
+    turnState.sheet.style.transform = `translateZ(${(arcLift * 14).toFixed(1)}px) rotateY(${angle.toFixed(2)}deg)`;
+    turnState.shadow.style.opacity = (arcLift * 0.52).toFixed(3);
+    turnState.sheen.style.opacity = (arcLift * 0.45).toFixed(3);
+    turnState.backSheen.style.opacity = (arcLift * 0.38).toFixed(3);
+  }
+
+  function finishTurn(turnState, commit, duration = 420) {
+    if (!turnState) return;
+    const startP = turnState.progress;
+    const targetP = commit ? 1 : 0;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = clamp((now - startTime) / duration, 0, 1);
+      const val = startP + (targetP - startP) * easeOutCubic(elapsed);
+      applyTurnProgress(turnState, val);
+      if (elapsed < 1) {
+        animFrame = requestAnimationFrame(step);
+      } else {
+        animFrame = 0;
+        const targetDest = commit ? turnState.dest : page;
+        clearTurnDom();
+        page = targetDest;
+        busy = false;
+        render();
+      }
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+
+  function turn(direction) {
+    if (busy) return;
+    if (covered) {
+      if (direction > 0) openCover();
+      return;
+    }
+    const ts = beginPageTurn(direction);
+    if (!ts) return;
+    finishTurn(ts, true, 460);
+  }
+
+  // ---- Interactive Pointer / Touch Drag-to-Flip ----
+  stage?.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || busy) return;
+    if (e.target.closest('.album-edge, [data-colophon-cover]')) return;
+
+    activeDrag = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      lastTime: performance.now(),
+      vx: 0,
+      moved: false,
+      mode: covered ? 'cover' : 'pending',
+      turnState: null,
+      progress: 0,
+    };
+  });
+
+  stage?.addEventListener('pointermove', e => {
+    if (!activeDrag || e.pointerId !== activeDrag.id) return;
+    const dx = e.clientX - activeDrag.startX;
+    const dy = e.clientY - activeDrag.startY;
+    const now = performance.now();
+    const dt = Math.max(8, now - activeDrag.lastTime);
+    activeDrag.vx = (e.clientX - activeDrag.lastX) / dt;
+    activeDrag.lastX = e.clientX;
+    activeDrag.lastTime = now;
+
+    if (!activeDrag.moved) {
+      if (Math.abs(dx) < 8 || Math.abs(dy) > Math.abs(dx) * 1.4) return;
+      activeDrag.moved = true;
+      suppressClickUntil = Date.now() + 350;
+      stage.classList.add('album-dragging');
+      try { stage.setPointerCapture(e.pointerId); } catch {}
+    }
+
+    const stageW = stage.clientWidth || 700;
+    if (activeDrag.mode === 'cover') {
+      dialog.classList.add('album-dragging-cover');
+      if (spread) spread.inert = false;
+      const p = clamp(-dx / (stageW * 0.42), 0, 1);
+      activeDrag.progress = p;
+      setCoverProgress(p);
+      return;
+    }
+
+    // Decide flip direction cleanly once user drags left (next) or right (prev)
+    if (!activeDrag.turnState) {
+      const dir = dx < 0 ? 1 : -1;
+      const ts = beginPageTurn(dir);
+      if (!ts) {
+        activeDrag = null;
+        stage.classList.remove('album-dragging');
+        return;
+      }
+      activeDrag.turnState = ts;
+    }
+
+    const travel = stride === 1 ? stageW * 0.6 : stageW * 0.46;
+    const raw = activeDrag.turnState.direction > 0 ? -dx / travel : dx / travel;
+    const p = clamp(raw, 0, 1);
+    activeDrag.progress = p;
+    applyTurnProgress(activeDrag.turnState, p);
+  });
+
+  function endDrag(e) {
+    if (!activeDrag || e.pointerId !== activeDrag.id) return;
+    const dragSnap = activeDrag;
+    activeDrag = null;
+    stage?.classList.remove('album-dragging');
+    try {
+      if (stage?.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+    } catch {}
+
+    if (!dragSnap.moved) return;
+
+    if (dragSnap.mode === 'cover') {
+      const commitCover = dragSnap.progress > 0.24 || dragSnap.vx < -0.35;
+      animateCoverTo(commitCover ? 1 : 0, dragSnap.progress, 320);
+      return;
+    }
+
+    if (dragSnap.turnState) {
+      const fastFlick = dragSnap.turnState.direction > 0 ? dragSnap.vx < -0.35 : dragSnap.vx > 0.35;
+      const commitTurn = dragSnap.progress > 0.28 || fastFlick;
+      finishTurn(dragSnap.turnState, commitTurn, 320);
+    }
+  }
+
+  stage?.addEventListener('pointerup', endDrag);
+  stage?.addEventListener('pointercancel', endDrag);
+
+  cover?.addEventListener('click', e => {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      return;
+    }
+    openCover();
+  });
+
+  toCoverBtn?.addEventListener('click', closeToCover);
+  prev?.addEventListener('click', () => turn(-1));
+  next?.addEventListener('click', () => turn(1));
+  edgePrev?.addEventListener('click', () => turn(-1));
+  edgeNext?.addEventListener('click', () => turn(1));
+
+  stage?.addEventListener('click', e => {
+    if (Date.now() < suppressClickUntil || covered || busy) return;
+    if (e.target.closest('[data-colophon-cover]')) {
+      closeToCover();
+      return;
+    }
+    const button = e.target.closest('[data-photo-index]');
+    if (button) {
+      onOpen(Number(button.dataset.photoIndex), photos);
+    }
+  });
+
+  closeBtn?.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      turn(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        dialog.close();
+      }
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    clearTurnDom();
+    activeDrag = null;
+    busy = false;
+    dialog.classList.remove('album-opening', 'album-dragging-cover');
+    document.body.classList.toggle('modal-open', !!document.querySelector('dialog[open]'));
+    lastFocus?.focus();
+  });
+
+  compact.addEventListener('change', () => {
+    stride = compact.matches ? 1 : 2;
+    page = Math.floor(page / stride) * stride;
+    if (dialog.open) render();
+  });
+
+  document.querySelector('[data-open-book]')?.addEventListener('click', () => {
+    lastFocus = document.activeElement;
+    clearTurnDom();
+    page = 0;
+    covered = true;
+    busy = false;
+    stride = compact.matches ? 1 : 2;
+    if (cover) {
+      cover.hidden = false;
+      cover.style.transform = '';
+      cover.style.opacity = '1';
+    }
+    if (spread) spread.style.opacity = '';
+    dialog.classList.remove('album-opening', 'album-dragging-cover');
+    dialog.classList.add('album-covered');
+    render();
+    dialog.showModal();
+    document.body.classList.add('modal-open');
+    cover?.focus();
+  });
+
+  return { turn };
 }
