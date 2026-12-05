@@ -1,4 +1,4 @@
-import {portfolio,projects,contact} from './content.js?v=cosmic2026v';
+import {portfolio,projects,contact} from './content.js?v=cosmic2026x';
 
 const CONSTRUCTION_CONE_SVG=`<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 36H30L26.2 12H21.8L18 36Z" stroke="#f8d754" stroke-width="2" stroke-linejoin="round"/><path d="M20.4 21H27.6M19.2 28.5H28.8" stroke="#f8d754" stroke-width="2" stroke-linecap="round"/><path d="M11 36H37" stroke="#f7f6ef" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
@@ -153,24 +153,49 @@ export function initPersonal(){
   }else{portrait.hidden=true;$('.about-layout')?.classList.add('without-portrait');}
  }
 
- const reel=portfolio.videos?.[0],videoSection=$('#motion');
+ const videos=portfolio.videos||[],videoSection=$('#motion');
  if(videoSection){
-  if(!reel){videoSection.hidden=true;}else{
-   if($('#reel-title'))$('#reel-title').textContent=reel.title;
-   if($('#reel-description'))$('#reel-description').textContent=reel.description;
-   if($('#reel-duration'))$('#reel-duration').textContent=reel.duration;
-   if($('#reel-poster')){
-    $('#reel-poster').src=reel.poster;
-    $('#reel-poster').alt=`${reel.title}: reel and editing timeline`;
-   }
+  if(!videos.length){videoSection.hidden=true;}else{
    const modal=$('#video-modal');
    if(modal){
     const video=modal.querySelector('video');
-    const open=()=>{modal.showModal();document.body.classList.add('modal-open');video.src=reel.src;video.play().catch(()=>{});};
-    const close=()=>{video.pause();video.removeAttribute('src');video.load();modal.close();document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'));};
-    $('#open-reel')?.addEventListener('click',open);
-    modal.querySelector('button')?.addEventListener('click',close);
-    modal.addEventListener('close',close);
+    const modalTitle=$('#video-title');
+    const modalDesc=$('#video-description')||modal.querySelector('p');
+    const openVideo=(item)=>{
+     if(!item||!video)return;
+     if(modalTitle)modalTitle.textContent=item.title||'';
+     if(modalDesc)modalDesc.textContent=item.description||'';
+     modal.dataset.aspect=item.aspect||'landscape';
+     video.poster=item.poster||'';
+     video.src=item.src;
+     video.currentTime=0;
+     if(!modal.open)modal.showModal();
+     document.body.classList.add('modal-open');
+     const p=video.play();
+     if(p&&typeof p.catch==='function')p.catch(()=>{});
+    };
+    const cleanup=()=>{
+     if(video){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();}
+     document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'));
+    };
+    const close=()=>{
+     cleanup();
+     if(modal.open)modal.close();
+     document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'));
+    };
+    document.querySelectorAll('[data-play-video]').forEach(btn=>{
+     btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-play-video');
+      const item=videos.find(v=>v.id===id)||videos[0];
+      openVideo(item);
+     });
+    });
+    const legacyBtn=$('#play-reel')||$('#open-reel');
+    if(legacyBtn&&!legacyBtn.hasAttribute('data-play-video')){
+     legacyBtn.addEventListener('click',()=>openVideo(videos[0]));
+    }
+    modal.querySelector('.video-modal-header button, button')?.addEventListener('click',close);
+    modal.addEventListener('close',cleanup);
     modal.addEventListener('click',e=>{if(e.target===modal)close();});
    }
   }
@@ -185,7 +210,7 @@ export function initPersonal(){
   form.addEventListener('submit',e=>{
    e.preventDefault();
    const data=new FormData(form),name=data.get('name')?.toString().trim()||'',visitorEmail=data.get('email')?.toString().trim()||'',visitorMessage=data.get('message')?.toString().trim()||'';
-   const targetEmail=contact?.email||'r.umanga@outlook.com';
+   const targetEmail=contact?.email||'contact@umangarimal.com.np';
    const subject=`Portfolio Message from ${name}`;
    const compiled=`Hi Umanga,\n\n${visitorMessage}\n\n—\nFrom: ${name} (${visitorEmail})`;
    text.value=compiled;

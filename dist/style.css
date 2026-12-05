@@ -4095,7 +4095,7 @@ nav a.nav-active:after {
 }
 
 /* =========================================================
-   MOBILE NAVIGATION DRAWER, DOP SPOTLIGHT & SERVICE BUTTONS
+   MOBILE NAVIGATION DRAWER, THEKI BRANDING & SERVICE BUTTONS
    ========================================================= */
 .mobile-menu-btn {
   display: none;
@@ -4199,61 +4199,166 @@ body.drawer-open {
   overflow: hidden;
 }
 
-/* Theki Studios DOP spotlight banner under cinematography section */
-.dop-spotlight-bar {
-  margin-top: 26px;
-  padding: 22px 28px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(35, 76, 219, 0.16), rgba(10, 14, 28, 0.94) 68%);
-  border: 1px solid rgba(35, 76, 219, 0.4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.dop-spotlight-bar .meta {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--yellow);
-  margin-bottom: 6px;
-}
-.dop-spotlight-bar strong {
-  display: block;
-  font-size: 24px;
-  letter-spacing: -0.03em;
-  color: #f7f6ef;
-}
-.dop-spotlight-bar p {
-  margin-top: 6px;
-  font-size: 14px;
-  max-width: 600px;
-  color: #cbd5e1;
-}
-.dop-spotlight-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* Ensure interactive button service-links match existing visual link style */
-.service-card button.service-link {
+/* Theki badge, desk CV button & 2-film showcase styling */
+.desk-theki-role {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: auto;
-  padding: 8px 0 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 14px;
-  font-weight: 600;
-  color: #93c5fd;
-  text-align: left;
-  width: fit-content;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-.service-card button.service-link:hover {
+
+.desk-theki-logo-link {
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 0;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.desk-theki-logo-link:hover {
+  transform: translateY(-1px);
+}
+
+.desk-theki-link,
+.desk-inline-link {
+  color: var(--yellow);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(248, 215, 84, 0.45);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.desk-theki-link:hover,
+.desk-inline-link:hover {
   color: #ffffff;
-  border-color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.desk-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #080a12;
+  font: 700 13px var(--sans);
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(248, 215, 84, 0.7);
+  box-shadow: 0 8px 24px rgba(248, 215, 84, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.desk-cv-btn:hover {
+  background: #fff2a6;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(248, 215, 84, 0.28);
+}
+
+.reels-list {
+  display: grid;
+  gap: 34px;
+}
+
+.reel-poster-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  transform: rotate(-3deg);
+  box-shadow: 0 15px 35px #1a213044;
+  transition: transform 0.4s ease;
+  background: #15202d;
+  cursor: pointer;
+}
+
+.reel-poster-btn:hover {
+  transform: rotate(0deg) scale(1.015);
+}
+
+.reel-poster-btn img {
+  width: 100%;
+  display: block;
+  max-height: 450px;
+  object-fit: cover;
+}
+
+.reel-card--landscape {
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 7%;
+}
+
+.reel-poster-btn--landscape {
+  transform: rotate(1.5deg);
+  aspect-ratio: 16 / 9;
+}
+
+.reel-poster-btn--landscape img {
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+#video-modal[data-aspect="landscape"] {
+  width: min(920px, 94vw);
+}
+
+#video-modal video {
+  border-radius: 10px;
+  background: #000000;
+}
+
+.theki-logo-inline {
+  height: 30px;
+  width: auto;
+  padding: 4px 8px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  object-fit: contain;
+}
+
+.theki-logo-card {
+  height: 34px;
+  width: auto;
+  padding: 4px 10px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.ap-theki-sticker {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #000000;
+  border: 1px solid rgba(248, 215, 84, 0.52);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  transform: rotate(5deg);
+}
+
+.ap-theki-sticker img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ap-theki-sticker span {
+  font: 700 8px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--yellow);
 }
 
 @media (max-width: 700px) {
@@ -4263,11 +4368,16 @@ body.drawer-open {
   .header nav a.nav-contact {
     display: none;
   }
-  .dop-spotlight-bar {
-    padding: 18px 18px 20px;
-  }
   .mobile-nav-ctas {
     grid-template-columns: 1fr;
+  }
+  .ap-theki-sticker {
+    top: -12px;
+    right: -8px;
+    padding: 6px 10px;
+  }
+  .ap-theki-sticker img {
+    height: 30px;
   }
 }
 
@@ -4289,182 +4399,5 @@ body.drawer-open {
   }
   #photo-book .album-help {
     display: none;
-  }
-}
-
-/* =========================================================
-   MOBILE NAVIGATION DRAWER, DOP SPOTLIGHT & SERVICE BUTTONS
-   ========================================================= */
-.mobile-menu-btn {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  flex-shrink: 0;
-  transition: border-color 0.2s, background 0.2s;
-}
-.mobile-menu-btn span {
-  display: block;
-  width: 15px;
-  height: 1.5px;
-  background: #f7f6ef;
-  border-radius: 2px;
-}
-.mobile-menu-btn:hover {
-  border-color: var(--yellow);
-  background: rgba(248, 215, 84, 0.14);
-}
-
-.mobile-nav-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 950;
-  background: rgba(4, 6, 14, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  display: grid;
-  align-items: start;
-  padding: 12px;
-}
-.mobile-nav-sheet {
-  width: 100%;
-  background: radial-gradient(circle at 80% 0%, rgba(35, 76, 219, 0.2), #0a0e1b 70%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-  padding: 18px 20px 22px;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
-  display: grid;
-  gap: 18px;
-}
-.mobile-nav-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.mobile-nav-top .meta {
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
-  color: #93c5fd;
-}
-.mobile-menu-close {
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font: 600 12px URSans, Arial, sans-serif;
-  color: #f7f6ef;
-}
-.mobile-nav-links {
-  display: grid !important;
-  gap: 2px !important;
-  margin-left: 0 !important;
-}
-.mobile-nav-links a {
-  display: block;
-  padding: 11px 8px;
-  font: 500 17px/1.3 URSans, Arial, sans-serif;
-  letter-spacing: -0.02em;
-  color: #f7f6ef;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.mobile-nav-links a:after {
-  display: none !important;
-}
-.mobile-nav-links a.nav-active,
-.mobile-nav-links a:hover {
-  color: var(--yellow);
-}
-.mobile-nav-ctas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.mobile-nav-ctas .ap-btn {
-  width: 100%;
-  padding: 10px 12px;
-  font-size: 12px;
-}
-
-body.drawer-open {
-  overflow: hidden;
-}
-
-/* Theki Studios DOP spotlight banner under cinematography section */
-.dop-spotlight-bar {
-  margin-top: 26px;
-  padding: 22px 28px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(35, 76, 219, 0.16), rgba(10, 14, 28, 0.94) 68%);
-  border: 1px solid rgba(35, 76, 219, 0.4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.dop-spotlight-bar .meta {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--yellow);
-  margin-bottom: 6px;
-}
-.dop-spotlight-bar strong {
-  display: block;
-  font-size: 24px;
-  letter-spacing: -0.03em;
-  color: #f7f6ef;
-}
-.dop-spotlight-bar p {
-  margin-top: 6px;
-  font-size: 14px;
-  max-width: 600px;
-  color: #cbd5e1;
-}
-.dop-spotlight-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* Ensure interactive button service-links match existing visual link style */
-.service-card button.service-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: auto;
-  padding: 8px 0 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 14px;
-  font-weight: 600;
-  color: #93c5fd;
-  text-align: left;
-  width: fit-content;
-}
-.service-card button.service-link:hover {
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
-@media (max-width: 700px) {
-  .mobile-menu-btn {
-    display: inline-flex;
-  }
-  .header nav a.nav-contact {
-    display: none;
-  }
-  .dop-spotlight-bar {
-    padding: 18px 18px 20px;
-  }
-  .mobile-nav-ctas {
-    grid-template-columns: 1fr;
   }
 }

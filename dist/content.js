@@ -412,9 +412,12 @@ export const portfolio = {
  portrait:'photos/about/umanga-rimal-portrait-gray.webp',
  portraitAlt:'Umanga Rimal wearing a pale gray suit and plaid tie against a blue studio backdrop',
  photos,
- contact:{email:'r.umanga@outlook.com',instagram:'https://www.instagram.com/r.umanga_/',github:'https://github.com/r-umanga',whatsapp:'https://wa.me/9779712065867?text=Hi%20Umanga!%20I%20saw%20your%20portfolio%20website%20and%20would%20love%20to%20discuss%20a%20project%20/%20shoot%20with%20you.',phone:'+977 9712065867',linkedin:null},
+ contact:{email:'contact@umangarimal.com.np',instagram:'https://www.instagram.com/r.umanga_/',github:'https://github.com/r-umanga',whatsapp:'https://wa.me/9779712065867?text=Hi%20Umanga!%20I%20saw%20your%20portfolio%20website%20and%20would%20love%20to%20discuss%20a%20project%20/%20shoot%20with%20you.',phone:'+977 9712065867',linkedin:null},
  knowbit:{description:'An API-powered intelligent chatbot and image generator.',url:'https://knowbit.netlify.app'},
- videos:[{id:'break-the-pattern',title:'Break the pattern',description:'A short reel about breaking routine, with a look inside the edit.',src:'assets/work/break-the-pattern.mp4',poster:'photos/reel/break-the-pattern-poster.webp',duration:'0:16'}]
+ videos:[
+  {id:'break-the-pattern',title:'Break the pattern',description:'A short reel about breaking routine, with a look inside the edit.',src:'assets/work/break-the-pattern.mp4',poster:'photos/reel/break-the-pattern-poster.webp',duration:'0:16',aspect:'portrait'},
+  {id:'kathmandu-jalwayu-2083',title:'Kathmandu Jalwayu Karya Saptaha 2083',description:'Our contribution to Kathmandu Jalwayu Karya Saptaha 2083 — a short narrative film about keeping our surroundings clean.',src:'assets/work/kathmandu-jalwayu-2083.mp4',poster:'photos/reel/kathmandu-jalwayu-2083-poster.webp',duration:'1:00',aspect:'landscape'}
+ ]
 };
 export const lensSets = [
  {id:'kit-18-55',name:'EF-S 18–55mm',model:'assets/camera-kiri.glb',description:'For everyday frames and wider scenes.',storyTitle:'The world around me.',story:'Streets, everyday scenes, and the light close by.',photos:photos.filter(p=>p.lens==='kit-18-55')},
@@ -467,7 +470,7 @@ export const certifications = [
 
 
 export const contact = {
-  email: 'r.umanga@outlook.com',
+  email: 'contact@umangarimal.com.np',
   instagram: 'https://www.instagram.com/r.umanga_/',
   github: 'https://github.com/r-umanga',
   phone: '+977 9712065867',
