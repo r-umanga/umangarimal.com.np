@@ -4361,6 +4361,16 @@ body.drawer-open {
   color: var(--yellow);
 }
 
+@media (max-width: 900px) {
+  .reel-card--landscape {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .reel-poster-btn--landscape {
+    transform: rotate(0deg);
+  }
+}
+
 @media (max-width: 700px) {
   .mobile-menu-btn {
     display: inline-flex;
@@ -4370,6 +4380,13 @@ body.drawer-open {
   }
   .mobile-nav-ctas {
     grid-template-columns: 1fr;
+  }
+  .reel-poster-btn {
+    max-width: 290px;
+    margin: auto;
+  }
+  .reel-poster-btn--landscape {
+    max-width: 100%;
   }
   .ap-theki-sticker {
     top: -12px;
@@ -4399,5 +4416,705 @@ body.drawer-open {
   }
   #photo-book .album-help {
     display: none;
+  }
+}
+
+/* =========================================================
+   MOBILE-ONLY PREMIUM EDITORIAL REFINEMENT (<= 760px)
+   Desktop / PC views (> 760px) remain completely untouched.
+   ========================================================= */
+@media (max-width: 760px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .wrap {
+    width: 91%;
+  }
+
+  /* 1. Sleek uncrowded mobile top bar (drawer holds all nav links) */
+  .header {
+    height: 66px !important;
+    padding: 0 4.5% !important;
+    gap: 12px !important;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(8, 10, 18, 0.92) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .header .wordmark {
+    font-size: 36px !important;
+    line-height: 1;
+  }
+  .header nav {
+    margin-left: auto;
+    gap: 10px !important;
+    align-items: center;
+  }
+  .header nav > a {
+    display: none !important;
+  }
+  .header .header-book-btn {
+    margin-left: 0 !important;
+    padding: 8px 14px !important;
+    font-size: 11.5px !important;
+  }
+  .header .mobile-menu-btn {
+    display: inline-flex !important;
+    width: 38px;
+    height: 38px;
+  }
+
+  /* 2. Balanced two-zone mobile Hero with zero text/photo collision */
+  .hero {
+    height: calc(min(100svh, 690px) + 170px) !important;
+    min-height: 785px !important;
+  }
+  .hero-sticky {
+    height: min(100svh, 690px) !important;
+    min-height: 615px !important;
+  }
+  .hero-top {
+    top: 10px !important;
+    left: 4.5% !important;
+    right: 4.5% !important;
+    font-size: 8.5px !important;
+    opacity: 0.72;
+  }
+  .hero-top span:last-child {
+    max-width: 155px;
+    text-align: right;
+  }
+  .hero-title {
+    top: 36px !important;
+    left: 4.5% !important;
+    right: 4.5% !important;
+    width: auto !important;
+  }
+  .hero-title > .eyebrow {
+    font-size: 9.5px !important;
+    margin-bottom: 6px !important;
+    gap: 8px;
+  }
+  .hero-title h1,
+  #hero-title.cycling-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    width: 100% !important;
+    min-height: 98px;
+    font-size: clamp(40px, 12vw, 56px) !important;
+    line-height: 0.98 !important;
+    margin-bottom: 8px !important;
+    letter-spacing: -0.055em !important;
+  }
+  .hero-title h1 br,
+  #hero-title.cycling-title br {
+    display: none !important;
+  }
+  #hero-title.cycling-title .name-first,
+  #hero-title.cycling-title .name-last {
+    display: block !important;
+    width: auto !important;
+    max-width: 100%;
+    line-height: 1.02 !important;
+  }
+  .hero-role {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    max-width: 100% !important;
+    margin-bottom: 4px !important;
+  }
+  .hero-description {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    max-width: 100% !important;
+    color: #cbd5e1;
+  }
+  .hero-person {
+    margin-top: 10px !important;
+    gap: 10px !important;
+    font-size: 12.5px !important;
+  }
+  .hero-person img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .hero-person small {
+    font-size: 9.5px !important;
+  }
+  .hero-actions {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    max-width: none !important;
+    margin-top: 10px !important;
+    gap: 10px !important;
+  }
+  .hero-actions .hero-book-btn {
+    padding: 9px 17px !important;
+    font-size: 12.5px !important;
+  }
+  .hero-actions .hero-instagram {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    font-size: 11px !important;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .hero-handnote {
+    display: none !important;
+  }
+  .hero-color-field {
+    width: min(52vw, 215px) !important;
+    height: min(52vw, 215px) !important;
+    max-width: 215px !important;
+    max-height: 215px !important;
+    top: 336px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+  .hero-camera-space,
+  .camera-fallback {
+    left: 14% !important;
+    right: 14% !important;
+    width: 72% !important;
+    height: 210px !important;
+    top: 334px !important;
+    bottom: auto !important;
+  }
+  .photo-one {
+    top: 338px !important;
+    bottom: auto !important;
+    right: 4% !important;
+    left: auto !important;
+    width: 76px !important;
+    max-width: 76px !important;
+    height: auto !important;
+    padding: 4px 4px 0 !important;
+    transform: rotate(7deg) !important;
+  }
+  .photo-one img {
+    width: 100% !important;
+    height: 60px !important;
+    aspect-ratio: 1.22;
+    object-fit: cover;
+  }
+  .photo-two {
+    top: 442px !important;
+    bottom: auto !important;
+    left: 4% !important;
+    right: auto !important;
+    width: 72px !important;
+    max-width: 72px !important;
+    height: auto !important;
+    padding: 4px 4px 0 !important;
+    transform: rotate(-9deg) !important;
+  }
+  .photo-two img {
+    width: 100% !important;
+    height: 82px !important;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+  .photo-three {
+    top: 452px !important;
+    bottom: auto !important;
+    right: 4% !important;
+    left: auto !important;
+    width: 74px !important;
+    max-width: 74px !important;
+    height: auto !important;
+    padding: 4px 4px 0 !important;
+    transform: rotate(5deg) !important;
+  }
+  .photo-three img {
+    width: 100% !important;
+    height: 76px !important;
+    object-fit: cover;
+  }
+  .floating-photo figcaption {
+    font-size: 7px !important;
+    padding: 5px 2px !important;
+  }
+  .hero-bottom {
+    top: 572px !important;
+    bottom: auto !important;
+    left: 4.5% !important;
+    right: 4.5% !important;
+    font-size: 8px !important;
+  }
+
+  /* 3. Centered orbit ring + crisp mobile constellation */
+  .constellation.cipher-constellation {
+    --orbit-height: clamp(320px, 50svh, 430px) !important;
+    margin: 0 !important;
+    border-radius: 16px !important;
+  }
+  #work .orbit-center {
+    top: calc(var(--orbit-height) / 2) !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 84px !important;
+    min-height: 60px !important;
+    padding: 8px !important;
+  }
+  #work #photo-grid .photo-card,
+  #work #photo-grid .photo-card:first-child,
+  #work #photo-grid[data-filtered=true] .photo-card:first-child {
+    width: clamp(72px, 21vw, 108px) !important;
+    height: clamp(48px, 14vw, 72px) !important;
+    border-radius: 4px;
+  }
+  .orbit-footer.cipher-infos {
+    padding: 10px 14px 14px !important;
+    gap: 10px !important;
+  }
+
+  /* 4. Uncluttered Camera Kit scroll stage on phones */
+  .camera-kit {
+    height: calc(100svh + 420px) !important;
+    min-height: 1040px !important;
+  }
+  .kit-sticky {
+    height: 100svh !important;
+    min-height: 720px !important;
+  }
+  .kit-watermark {
+    font-size: 22vw !important;
+    top: 34px !important;
+    opacity: 0.08;
+  }
+  .kit-camera-space {
+    top: 44px !important;
+    left: 8% !important;
+    width: 55% !important;
+    height: 175px !important;
+  }
+  .kit-lens-space {
+    top: 66px !important;
+    left: 68% !important;
+    width: 23% !important;
+    height: 112px !important;
+  }
+  .parked-lens-label {
+    top: 184px !important;
+    left: 64% !important;
+    width: 30% !important;
+    font-size: 7.5px !important;
+    text-align: center;
+  }
+  .lens-swipe-surface {
+    height: 235px !important;
+  }
+  .lens-photo,
+  .lens-photo:nth-child(2),
+  .lens-photo:nth-child(3),
+  .lens-photo:nth-child(4) {
+    width: 14% !important;
+    max-width: 64px !important;
+  }
+  .lens-photo img {
+    height: 54px !important;
+  }
+  .lens-selector {
+    top: 222px !important;
+    padding: 5px 8px !important;
+  }
+  .kit-copy {
+    top: 274px !important;
+    left: 4.5% !important;
+    right: 4.5% !important;
+  }
+  .kit-copy .eyebrow {
+    font-size: 9px !important;
+    margin-bottom: 10px !important;
+  }
+  .kit-copy h2 {
+    font-size: clamp(32px, 8.8vw, 46px) !important;
+    margin-bottom: 12px !important;
+  }
+  .lens-story h3 {
+    font-size: 19px !important;
+  }
+  .lens-story p {
+    font-size: 12px !important;
+    max-width: 300px !important;
+    margin: auto;
+  }
+  .kit-equipment {
+    left: 4.5% !important;
+    right: 4.5% !important;
+    bottom: 52px !important;
+    gap: 12px !important;
+    padding-top: 14px !important;
+  }
+  .kit-equipment h3 {
+    font-size: 16.5px !important;
+    margin: 5px 0 6px !important;
+  }
+  .kit-equipment p {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  .kit-bottom {
+    bottom: 14px !important;
+    left: 4.5% !important;
+    right: 4.5% !important;
+  }
+
+  /* 5. Clean 2-film Cinematography cards & Color Grade compare */
+  .reels {
+    padding: 50px 0 !important;
+  }
+  .reels .section-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 24px !important;
+  }
+  .reels .section-heading h2 {
+    font-size: clamp(38px, 10.5vw, 52px) !important;
+  }
+  .reels-list {
+    gap: 20px !important;
+  }
+  .reel-card,
+  .reel-card--landscape {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 22px 18px 20px !important;
+    margin: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+  .reel-card:before,
+  .reel-card:after {
+    height: 7px !important;
+  }
+  .reel-sheet-label {
+    position: static !important;
+    writing-mode: horizontal-tb !important;
+    font-size: 9px !important;
+    letter-spacing: 0.1em;
+    opacity: 0.78;
+    margin-bottom: -4px;
+  }
+  .reel-poster-btn {
+    max-width: 260px !important;
+    width: 100%;
+    margin: 0 auto !important;
+    transform: none !important;
+    aspect-ratio: 3 / 4;
+  }
+  .reel-poster-btn--landscape {
+    max-width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+  .reel-poster-btn img {
+    height: 100% !important;
+    max-height: none !important;
+  }
+  .reel-play {
+    width: 82px !important;
+    height: 82px !important;
+    font-size: 10px !important;
+    gap: 4px !important;
+  }
+  .reel-play b {
+    font-size: 18px !important;
+  }
+  .reel-note {
+    font-size: clamp(23px, 6.6vw, 31px) !important;
+    margin-bottom: 14px !important;
+  }
+  .reel-copy h3 {
+    font-size: 20px !important;
+    margin: 12px 0 8px !important;
+  }
+  .reel-copy > p:last-child {
+    font-size: 13px !important;
+  }
+  .grade {
+    padding: 10px 0 50px !important;
+  }
+  .grade-sheet {
+    padding: 12px !important;
+    border-radius: 12px;
+  }
+  #compare {
+    aspect-ratio: 1800 / 1208 !important;
+    border-radius: 8px;
+  }
+  .compare-line span {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 15px !important;
+  }
+
+  /* 6. Clean 2x2 My Desk card grid (no overlap or corner clipping) */
+  .about.desk-section {
+    padding: 52px 4.5% !important;
+  }
+  .desk-heading {
+    margin-bottom: 24px !important;
+    gap: 12px !important;
+  }
+  .desk-heading h2 {
+    font-size: clamp(46px, 13.5vw, 68px) !important;
+  }
+  .desk-section .desk-layout {
+    gap: 28px !important;
+  }
+  .desk-objects {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+  .desk-object {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    min-height: 156px !important;
+    padding: 12px !important;
+    border-radius: 10px !important;
+    transform: none !important;
+    justify-content: space-between;
+  }
+  .desk-object:hover {
+    transform: none !important;
+  }
+  .desk-object[aria-selected=true] {
+    box-shadow: 0 0 0 2px var(--yellow), 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+    transform: translateY(-2px) !important;
+  }
+  .desk-section .desk-portrait {
+    padding: 8px 8px 10px !important;
+  }
+  .desk-section .portrait-slot {
+    aspect-ratio: 4 / 4.2 !important;
+    border-radius: 6px !important;
+  }
+  .desk-camera img {
+    height: 88px !important;
+  }
+  .desk-school strong,
+  .desk-build strong {
+    font-size: 21px !important;
+    margin: 8px 0 !important;
+  }
+  .desk-scribble {
+    display: none !important;
+  }
+  .desk-reading {
+    padding: 22px 0 !important;
+  }
+  .desk-reading article > h3 {
+    font-size: clamp(28px, 8vw, 38px) !important;
+    margin: 14px 0 !important;
+  }
+  .desk-facts {
+    margin: 16px 0 !important;
+  }
+  .desk-facts dd {
+    font-size: 16px !important;
+  }
+  .desk-panel-actions {
+    gap: 14px !important;
+    margin-top: 16px !important;
+  }
+  .desk-cv-btn {
+    padding: 10px 18px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* 7. Clean Projects, Toolkit, Certifications, Services, Contact & Footer */
+  .interlude {
+    font-size: 24px !important;
+    padding: 16px 0 !important;
+  }
+  .section-heading h2 {
+    font-size: clamp(36px, 10vw, 52px) !important;
+  }
+  .projects {
+    padding: 48px 0 36px !important;
+  }
+  .project-card {
+    border-radius: 12px;
+  }
+  .project-card h3 {
+    font-size: 24px !important;
+  }
+  .cert-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .toolkit-header h2 {
+    font-size: clamp(36px, 10vw, 48px) !important;
+  }
+  .personal-contact {
+    padding: 50px 0 !important;
+  }
+  .personal-contact h2 {
+    font-size: clamp(50px, 15vw, 72px) !important;
+    line-height: 0.92 !important;
+    margin: 14px 0 !important;
+  }
+  .contact-links {
+    width: 100%;
+    gap: 10px !important;
+  }
+  .contact-links .btn-whatsapp,
+  .contact-links .contact-book-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .contact-links .social-links {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+  .contact-links .social-links a {
+    width: 100%;
+  }
+  .message-pair {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  footer.wrap {
+    padding: 28px 4.5% 32px !important;
+    gap: 16px !important;
+    justify-content: center;
+    text-align: center;
+  }
+  .footer-availability {
+    margin-bottom: 10px !important;
+  }
+  .footer-availability .status-pill {
+    font-size: 9.5px !important;
+    padding: 6px 12px !important;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .footer-quote {
+    padding: 8px 0 20px !important;
+  }
+  .footer-quote p {
+    font-size: clamp(20px, 5.8vw, 26px) !important;
+  }
+  .footer-links {
+    gap: 10px 16px !important;
+    font-size: 10px !important;
+  }
+
+  /* 8. Modals & Dedicated /about/ Mobile Layout */
+  #video-modal,
+  #booking-modal {
+    width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+    border-radius: 14px !important;
+  }
+  #video-modal {
+    padding: 14px !important;
+  }
+  #video-modal .video-modal-header {
+    margin-bottom: 12px !important;
+  }
+  #video-modal .video-modal-header h2 {
+    font-size: 18px !important;
+    line-height: 1.2;
+  }
+  .booking-dialog-header {
+    padding: 16px 16px 12px !important;
+  }
+  .booking-dialog-header h2 {
+    font-size: 24px !important;
+  }
+  .booking-step-panel {
+    padding: 14px 16px 18px !important;
+  }
+  .lightbox-photo {
+    position: relative;
+    gap: 6px !important;
+  }
+  .lightbox-photo img {
+    width: calc(100% - 76px) !important;
+    height: 56svh !important;
+  }
+  .lightbox-photo button {
+    width: 34px !important;
+    min-height: 34px !important;
+    font-size: 18px !important;
+  }
+  .lightbox-caption {
+    padding: 14px 4px 0 !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+  .ap-title {
+    font-size: clamp(44px, 13vw, 62px) !important;
+  }
+  .ap-lead {
+    font-size: 17px !important;
+  }
+  .ap-cta-row {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .ap-cta-row .ap-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .ap-portrait-frame {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .ap-connect {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    padding: 24px 18px !important;
+  }
+  .ap-connect .ap-cta-row {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .header .wordmark {
+    font-size: 32px !important;
+  }
+  .header .header-book-btn {
+    padding: 7px 11px !important;
+    font-size: 11px !important;
+  }
+  .hero-title h1,
+  #hero-title.cycling-title {
+    font-size: clamp(38px, 11.4vw, 48px) !important;
+  }
+  .desk-object {
+    min-height: 142px !important;
+    padding: 10px !important;
+  }
+  .desk-school strong,
+  .desk-build strong {
+    font-size: 18px !important;
   }
 }
