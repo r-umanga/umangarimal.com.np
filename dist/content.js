@@ -415,8 +415,8 @@ export const portfolio = {
  contact:{email:'contact@umangarimal.com.np',instagram:'https://www.instagram.com/r.umanga_/',github:'https://github.com/r-umanga',whatsapp:'https://wa.me/9779712065867?text=Hi%20Umanga!%20I%20saw%20your%20portfolio%20website%20and%20would%20love%20to%20discuss%20a%20project%20/%20shoot%20with%20you.',phone:'+977 9712065867',linkedin:null},
  knowbit:{description:'An API-powered intelligent chatbot and image generator.',url:'https://knowbit.netlify.app'},
  videos:[
-  {id:'break-the-pattern',title:'Break the pattern',description:'A short reel about breaking routine, with a look inside the edit.',src:'assets/work/break-the-pattern.mp4',poster:'photos/reel/break-the-pattern-poster.webp',duration:'0:16',aspect:'portrait'},
-  {id:'kathmandu-jalwayu-2083',title:'Kathmandu Jalwayu Karya Saptaha 2083',description:'Our contribution to Kathmandu Jalwayu Karya Saptaha 2083 — a short narrative film about keeping our surroundings clean.',src:'assets/work/kathmandu-jalwayu-2083.mp4',poster:'photos/reel/kathmandu-jalwayu-2083-poster.webp',duration:'1:00',aspect:'landscape'}
+  {id:'break-the-pattern',title:'Break the pattern',description:'A short reel about breaking routine, with a look inside the edit.',src:'assets/work/break-the-pattern.mp4',poster:'photos/reel/break-the-pattern-poster.webp',duration:'0:16',aspect:'portrait',credits:['CAMERA · EDIT · COLOR GRADE','DAVINCI RESOLVE STUDIO']},
+  {id:'kathmandu-jalwayu-2083',title:'Kathmandu Jalwayu Karya Saptaha 2083',description:'Our contribution to Kathmandu Jalwayu Karya Saptaha 2083 — a short narrative film about keeping our surroundings clean.',src:'assets/work/kathmandu-jalwayu-2083.mp4',poster:'photos/reel/kathmandu-jalwayu-2083-poster.webp',duration:'1:00',aspect:'landscape',credits:['VISUAL ASSOCIATIVE · THEKI STUDIOS','NARRATIVE SHORT · 1:00']}
  ]
 };
 export const lensSets = [
@@ -430,8 +430,75 @@ export const projects = [
  {id:'qna',title:'QnA Book',label:'STUDENT PLATFORM · IN DEVELOPMENT',domain:'qna-book.lovable.app',preview:'photos/projects/qna.webp',previewBg:'#f8fafc',underConstruction:true,description:'A social learning platform for SEE students to ask questions, connect and help each other grow — currently under construction.',built:'A post-and-comment system for sharing questions and discussing answers.',tools:['React','Social Q&A','Under Construction'],url:'https://preview--qna-book.lovable.app/?__lovable_sha=b8e49b60',linkLabel:'Preview work-in-progress'}
 ];
 
-// Published stories; browser drafts can be exported from the photo-story editor.
-export const photoStories = {};
+export const colorGrades = [
+  {
+    id: 'civic',
+    label: '01 / HONDA CIVIC TYPE R',
+    caption: 'HONDA CIVIC TYPE R · WARM CINEMA GRADE',
+    before: 'photos/color/grade-original.webp',
+    after: 'photos/color/grade-after.webp',
+    beforeAlt: 'White Honda Civic Type R surrounded by spectators, before the color edit',
+    afterAlt: 'The same white Honda Civic Type R photograph with the warmer color edit',
+    width: 1800,
+    height: 1208,
+    portrait: false
+  },
+  {
+    id: 'egret',
+    label: '02 / CATTLE EGRET IN FLIGHT',
+    caption: 'CATTLE EGRET · EF-S 55–250MM · GOLDEN SKY GRADE',
+    before: 'photos/color/egret-original.webp',
+    after: 'photos/color/egret-after.webp',
+    beforeAlt: 'Original unedited bird in flight aligned cleanly to the graded crop',
+    afterAlt: 'Color-graded cattle egret in flight with warm golden highlight bloom',
+    width: 674,
+    height: 1024,
+    portrait: true
+  },
+  {
+    id: 'kingfisher',
+    label: '03 / KINGFISHER PERCHED',
+    caption: 'WHITE-THROATED KINGFISHER · EF-S 55–250MM · TEAL & AMBER GRADE',
+    before: 'photos/color/kingfisher-original.webp',
+    after: 'photos/color/kingfisher-after.webp',
+    beforeAlt: 'Original unedited white-throated kingfisher perched on branches, aligned to the graded crop',
+    afterAlt: 'Color-graded white-throated kingfisher with boosted cyan plumage and warm morning light',
+    width: 818,
+    height: 1024,
+    portrait: true
+  }
+];
+
+// Curated camera & behind-the-shot story notes shown inside the frame inspector (#lightbox).
+export const photoStories = {
+  'in-flight': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Tracked mid-flight at 250mm just before sunset; preserved clean negative space so the wing silhouette breathes against the warm sky.' },
+  'by-the-water': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Quiet stillness beside mossy water rocks, waiting for the bird to pause between ripples.' },
+  'crescent': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Handheld telephoto study isolating a razor-thin crescent against deep valley night skies.' },
+  'young-macaque': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Candid eye contact beside weathered stone temple steps around Kathmandu.' },
+  'quiet-watch': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Soft overcast portrait highlighting warm fur texture and calm expression at telephoto compression.' },
+  'passing-by': { camera: 'Canon EOS 850D · EF-S 18–55mm', story: 'Slower shutter panning study capturing Kathmandu rush-hour motion while holding the riders sharp.' },
+  'dashboard-light': { camera: 'Canon EOS 850D · EF-S 18–55mm', story: 'Night cabin study balancing deep dashboard blacks against crisp instrument dial glow.' },
+  'in-motion': { camera: 'Canon EOS 850D · EF-S 18–55mm', story: 'Tail lights streaking through twilight traffic, graded to keep cool greens and punchy reds intact.' },
+  'temple-steps': { camera: 'Canon EOS 850D · Kathmandu Heritage', story: 'Afternoon light cutting across carved stone steps as visitors climb toward gilded rooftops.' },
+  'golden-rooftops': { camera: 'Canon EOS 850D · Kathmandu Heritage', story: 'Brick facades and tiered golden roofs layered cleanly up a wide courtyards staircase.' },
+  'night-rush': { camera: 'Canon EOS 850D · Night Long Exposure', story: 'Intentional zoom/motion light-trail experiment turning city bulbs into radial energy.' },
+  'through-the-arch': { camera: 'Canon EOS 850D · Architectural Framing', story: 'Used a painted courtyard archway as a natural foreground frame around the white stupa dome.' },
+  'beneath-the-canopy': { camera: 'Canon EOS 850D · Forest Walk', story: 'Looking straight up through interlocking leaves framing a bright pocket of open sky.' },
+  'yellow-afterglow': { camera: 'Canon EOS 850D · Night Automotive', story: 'Low-angle wet asphalt reflections pulling amber underglow tones off blue metallic paint.' },
+  'headlights': { camera: 'Canon EOS 850D · Night Street', story: 'Confrontational symmetrical headlights cutting out of dark ambient shadow.' },
+  'blue-hour-machine': { camera: 'Canon EOS 850D · Dusk Automotive', story: 'Shot right at blue hour before artificial street lamps overpowered the cool body reflections.' },
+  'toward-the-sky': { camera: 'Canon EOS 850D · Stupa Detail', story: 'Looking steeply upward at prayer flags catching wind beneath high Himalayan clouds.' },
+  'courtyard-and-cloud': { camera: 'Canon EOS 850D · Patan / Kathmandu', story: 'Monuments anchored under heavy monsoon-edge clouds with subtle contrast separation.' },
+  'gold-and-white': { camera: 'Canon EOS 850D · Swoyambhu / Stupa Study', story: 'Warm metallic gold relief balanced cleanly against chalk-white dome plaster.' },
+  'two-smiles': { camera: 'Canon EOS 850D · Portrait Session', story: 'Relaxed outdoor candid framed through lush green foliage for clean foreground bokeh.' },
+  'beside-the-carved-pillar': { camera: 'Canon EOS 850D · Portrait Session', story: 'Natural backlit rim light wrapping around Newari carved timberwork.' },
+  'wings-detail-1': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Telephoto macro study isolating layered primary wing feathers in soft open light.' },
+  'wings-detail-2': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Focusing on delicate barbule texture and natural contrast across overlapping plumage.' },
+  'wings-of-grandeur': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Full wingspan frozen mid-spread in crisp ambient daylight.' },
+  'wings-close-up': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Tight telephoto portrait emphasizing feather symmetry and sharp eye catchlight.' },
+  'wings-spread': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Open-sky composition highlighting wing extension and clean separation.' },
+  'wings-grandeur-detail': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Final telephoto feather study emphasizing tonal range from bright highlights into deep slate shadows.' }
+};
 
 export const certifications = [
   {

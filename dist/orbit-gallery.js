@@ -22,7 +22,7 @@ export function initOrbit({grid, photos, onOpen}) {
 
   let SLOTS = targetSlotCount();
 
-  const IDLE_INDEX = `${String(total).padStart(2, '0')} FRAMES · ARCHIVE`;
+  const IDLE_INDEX = 'ARCHIVE';
   const IDLE_LABEL = 'CONSTELLATION';
   const SCRAMBLE_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/•∆§';
 

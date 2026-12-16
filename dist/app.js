@@ -1,10 +1,10 @@
 import {cameraLayout} from './camera-layout.js?v=cosmic2026v';
 import {deviceProfile, cameraInView, initVisibleMotion} from './performance.js?v=cosmic2026v';
 import {initDesk} from './desk.js?v=cosmic2026v';
-import { initGallery } from './gallery.js?v=cosmic2026v';
-import { initPersonal, initScriptCycling, initBookingModal, initSiteNavigation } from './personal.js?v=cosmic2026x';
+import { initGallery } from './gallery.js?v=cosmic2026ab';
+import { initPersonal, initScriptCycling, initBookingModal, initSiteNavigation } from './personal.js?v=cosmic2026aa';
 import { initCertifications } from './certifications.js?v=cosmic2026v';
-import { portfolio, lensSets } from './content.js?v=cosmic2026x';
+import { portfolio, lensSets, colorGrades } from './content.js?v=cosmic2026aa';
 import { initLensGallery } from './lens-gallery.js?v=cosmic2026v';
 import { bootLoader } from './boot-loader.js?v=cosmic2026v';
 import { createCameraRig, smooth } from './camera-rig.js?v=cosmic2026v';
@@ -49,10 +49,45 @@ initPersonal();
   initScriptCycling();
   initBookingModal();
   initSiteNavigation();
-$('#grade-slider').addEventListener('input', e => {
-  $('#compare').style.setProperty('--split', `${e.target.value}%`);
-  e.target.setAttribute('aria-valuetext', `${100-Number(e.target.value)} percent color treatment revealed`);
-});
+const gradeSlider = $('#grade-slider');
+const compareBox = $('#compare');
+if (gradeSlider && compareBox) {
+  gradeSlider.addEventListener('input', e => {
+    compareBox.style.setProperty('--split', `${e.target.value}%`);
+    e.target.setAttribute('aria-valuetext', `${100 - Number(e.target.value)} percent color treatment revealed`);
+  });
+}
+const gradeButtons = $$('[data-grade-id]');
+if (gradeButtons.length && compareBox && colorGrades?.length) {
+  const beforeImg = $('#compare-before-img');
+  const afterImg = $('#compare-after-img');
+  const gradeCaption = $('#grade-caption');
+  const selectGrade = item => {
+    if (!item || !beforeImg || !afterImg) return;
+    beforeImg.src = item.before;
+    beforeImg.alt = item.beforeAlt;
+    beforeImg.width = item.width;
+    beforeImg.height = item.height;
+    afterImg.src = item.after;
+    afterImg.alt = item.afterAlt;
+    afterImg.width = item.width;
+    afterImg.height = item.height;
+    compareBox.style.aspectRatio = `${item.width} / ${item.height}`;
+    compareBox.classList.toggle('compare--portrait', !!item.portrait);
+    if (gradeCaption) gradeCaption.textContent = item.caption || 'MY PHOTOGRAPH / COLOR EDIT';
+    gradeButtons.forEach(b => {
+      const active = b.dataset.gradeId === item.id;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+  };
+  gradeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const found = colorGrades.find(g => g.id === btn.dataset.gradeId);
+      if (found) selectGrade(found);
+    });
+  });
+}
 const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }), {threshold:.08,rootMargin:'0px 0px -20px 0px'});
 $$('.reveal').forEach(el => observer.observe(el));
 // A single sticky canvas spans the opening, archive and camera kit.
@@ -100,14 +135,14 @@ async function initCamera() {
     const {GLTFLoader}=await import('./assets/GLTFLoader.js');
     const load=new GLTFLoader(),assetSuffix=innerWidth<700?'-mobile':'';let loadedBytes=[0,0];
     const read=(url,index)=>load.loadAsync(url,e=>{loadedBytes[index]=e.loaded;boot.progress(.1+.65*Math.min(1,(loadedBytes[0]+loadedBytes[1])/7400000));});
-    let timeout;const models=await Promise.race([Promise.all([read(`./assets/camera-kiri${assetSuffix}.glb`,0),read(`./assets/lens-55-250${assetSuffix}.glb`,1)]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Loading fallback')),16000);})]).finally(()=>clearTimeout(timeout));
+    let timeout;const models=await Promise.race([Promise.all([read(`./assets/camera-kiri${assetSuffix}.glb`,0),read(`./assets/lens-55-250${assetSuffix}.glb?v=cosmic2026ac`,1)]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Loading fallback')),16000);})]).finally(()=>clearTimeout(timeout));
     parts={body:models[0].scene.getObjectByName('camera-body'),kit:models[0].scene.getObjectByName('lens-kit'),tele:models[1].scene.getObjectByName('lens-tele')};
     if(Object.values(parts).some(p=>!p))throw new Error('Missing camera part');
     for(const part of Object.values(parts))part.traverse(o=>{if(o.isMesh){o.frustumCulled=true;if(o.material.map)o.material.map.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());}});
     stage.dataset.renderer='webgl';
    }catch(error){renderer?.dispose();gl=null;console.warn('Using the camera turntable fallback',error);}
   }
-  if(!gl){const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026');renderer=await turntableRenderer(THREE);stage.dataset.renderer='turntable';}
+  if(!gl){const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026ac');renderer=await turntableRenderer(THREE);stage.dataset.renderer='turntable';}
   boot.progress(.85,'Setting the light');
   renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   stage.append(renderer.domElement);
@@ -174,7 +209,7 @@ async function initCamera() {
   }catch(error){
    if(!gl)throw error;
    renderer.domElement.remove();renderer.dispose();gl=null;
-   const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026');renderer=await turntableRenderer(THREE);
+   const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026ac');renderer=await turntableRenderer(THREE);
    renderer.setPixelRatio(1);stage.append(renderer.domElement);stage.dataset.renderer='turntable';width=0;height=0;sizeDirty=true;
    if(raf){cancelAnimationFrame(raf);raf=0;}draw(performance.now(),true);
   }

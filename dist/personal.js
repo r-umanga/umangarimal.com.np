@@ -1,4 +1,4 @@
-import {portfolio,projects,contact} from './content.js?v=cosmic2026x';
+import {portfolio,projects,contact} from './content.js?v=cosmic2026aa';
 
 const CONSTRUCTION_CONE_SVG=`<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 36H30L26.2 12H21.8L18 36Z" stroke="#f8d754" stroke-width="2" stroke-linejoin="round"/><path d="M20.4 21H27.6M19.2 28.5H28.8" stroke="#f8d754" stroke-width="2" stroke-linecap="round"/><path d="M11 36H37" stroke="#f7f6ef" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
@@ -108,38 +108,6 @@ export function initPersonal(){
    card.append(previewWrap,body);
    list.append(card);
   }
-
-  // 4th slot: Under Construction visual card for 2x2 grid
-  const upcoming=document.createElement('article');
-  upcoming.className='project-card project-card--upcoming reveal';
-  upcoming.innerHTML=`
-   <div class="project-preview">
-    <div class="project-browser-bar">
-     <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-     <span class="browser-domain">under-construction.dev</span>
-     <span class="browser-status-badge"><i aria-hidden="true"></i>BUILDING</span>
-    </div>
-    <div class="project-viewport project-viewport--construction">
-     <div class="construction-tape construction-tape--top" aria-hidden="true"></div>
-     <div class="construction-center">
-      <div class="construction-icon" aria-hidden="true">${CONSTRUCTION_CONE_SVG}</div>
-      <span class="construction-pill">UNDER CONSTRUCTION</span>
-      <div class="construction-progress" aria-hidden="true"><i></i></div>
-      <small>NEXT WEB BUILD · STAY TUNED</small>
-     </div>
-     <div class="construction-tape construction-tape--bottom" aria-hidden="true"></div>
-    </div>
-   </div>
-   <div class="project-card-body">
-    <div class="project-card-meta">
-     <span class="project-number">04</span>
-     <span class="meta">IN DEVELOPMENT</span>
-    </div>
-    <h3>Under construction.</h3>
-    <p class="project-intro">Currently sketching, coding, and refining my next web project — launching in this slot soon.</p>
-    <div class="project-tools"><span>Design</span><span>Development</span><span>Coming Soon</span></div>
-   </div>`;
-  list.append(upcoming);
  }
 
  const portrait=$('.portrait-column'),slot=$('#portrait-slot');
@@ -161,10 +129,23 @@ export function initPersonal(){
     const video=modal.querySelector('video');
     const modalTitle=$('#video-title');
     const modalDesc=$('#video-description')||modal.querySelector('p');
-    const openVideo=(item)=>{
+    const counterEl=$('#video-counter');
+    const creditsEl=$('#video-credits');
+    let activeIdx=0;
+    const renderCredits=item=>{
+     if(!creditsEl)return;
+     creditsEl.replaceChildren();
+     for(const c of (item?.credits||[])){
+      const s=document.createElement('span');s.textContent=c;creditsEl.append(s);
+     }
+    };
+    const openVideo=(item,idx=0)=>{
      if(!item||!video)return;
+     activeIdx=idx;
      if(modalTitle)modalTitle.textContent=item.title||'';
      if(modalDesc)modalDesc.textContent=item.description||'';
+     if(counterEl)counterEl.textContent=`${String(idx+1).padStart(2,'0')} / ${String(videos.length).padStart(2,'0')}`;
+     renderCredits(item);
      modal.dataset.aspect=item.aspect||'landscape';
      video.poster=item.poster||'';
      video.src=item.src;
@@ -173,6 +154,11 @@ export function initPersonal(){
      document.body.classList.add('modal-open');
      const p=video.play();
      if(p&&typeof p.catch==='function')p.catch(()=>{});
+    };
+    const stepVideo=delta=>{
+     if(!videos.length)return;
+     const nextIdx=(activeIdx+delta+videos.length)%videos.length;
+     openVideo(videos[nextIdx],nextIdx);
     };
     const cleanup=()=>{
      if(video){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();}
@@ -186,15 +172,21 @@ export function initPersonal(){
     document.querySelectorAll('[data-play-video]').forEach(btn=>{
      btn.addEventListener('click',()=>{
       const id=btn.getAttribute('data-play-video');
-      const item=videos.find(v=>v.id===id)||videos[0];
-      openVideo(item);
+      const idx=Math.max(0,videos.findIndex(v=>v.id===id));
+      openVideo(videos[idx],idx);
      });
     });
     const legacyBtn=$('#play-reel')||$('#open-reel');
     if(legacyBtn&&!legacyBtn.hasAttribute('data-play-video')){
-     legacyBtn.addEventListener('click',()=>openVideo(videos[0]));
+     legacyBtn.addEventListener('click',()=>openVideo(videos[0],0));
     }
-    modal.querySelector('.video-modal-header button, button')?.addEventListener('click',close);
+    modal.querySelector('[data-video-prev]')?.addEventListener('click',()=>stepVideo(-1));
+    modal.querySelector('[data-video-next]')?.addEventListener('click',()=>stepVideo(1));
+    modal.querySelector('[data-video-close]')?.addEventListener('click',close);
+    modal.addEventListener('keydown',e=>{
+     if(e.key==='ArrowLeft'){e.preventDefault();stepVideo(-1);}
+     else if(e.key==='ArrowRight'){e.preventDefault();stepVideo(1);}
+    });
     modal.addEventListener('close',cleanup);
     modal.addEventListener('click',e=>{if(e.target===modal)close();});
    }
@@ -203,24 +195,55 @@ export function initPersonal(){
 
  if(contact)initSocialLinks(contact);
 
- // Contact form message maker
+ // Direct in-page contact submission with mailto / clipboard fallback
  const form=$('#message-form');
  if(form){
   const text=$('#message-text'),result=$('#message-result'),status=$('#message-instructions'),copy=$('#message-copy');
-  form.addEventListener('submit',e=>{
+  const feedback=$('#message-form-feedback'),submitBtn=form.querySelector('button[type=submit]');
+  const defaultBtnLabel=submitBtn?.textContent||'Send message →';
+  form.addEventListener('submit',async e=>{
    e.preventDefault();
    const data=new FormData(form),name=data.get('name')?.toString().trim()||'',visitorEmail=data.get('email')?.toString().trim()||'',visitorMessage=data.get('message')?.toString().trim()||'';
    const targetEmail=contact?.email||'contact@umangarimal.com.np';
    const subject=`Portfolio Message from ${name}`;
    const compiled=`Hi Umanga,\n\n${visitorMessage}\n\n—\nFrom: ${name} (${visitorEmail})`;
-   text.value=compiled;
-   result.hidden=false;
-   if(status)status.textContent='Your message is prepared below. You can copy it or send it directly.';
+   const mailtoUri=`mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compiled)}`;
    const sendBtn=$('#message-send');
    if(sendBtn){
-    sendBtn.onclick=()=>{
-     window.location.href=`mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compiled)}`;
-    };
+    sendBtn.href=mailtoUri;
+    sendBtn.removeAttribute('target');
+    sendBtn.removeAttribute('rel');
+    sendBtn.textContent='Open Email App →';
+   }
+   if(feedback){feedback.hidden=true;feedback.className='message-feedback';}
+   if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='Sending…';}
+   let sentOk=false;
+   try{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),9000);
+    const resp=await fetch(`https://formsubmit.co/ajax/${targetEmail}`,{
+     method:'POST',
+     headers:{'Content-Type':'application/json','Accept':'application/json'},
+     body:JSON.stringify({name,email:visitorEmail,message:visitorMessage,_subject:subject,_template:'table'}),
+     signal:ctrl.signal
+    });
+    clearTimeout(timer);
+    const json=await resp.json().catch(()=>({}));
+    sentOk=resp.ok&&(json.success===true||json.success==='true');
+   }catch{}
+   if(submitBtn){submitBtn.disabled=false;submitBtn.textContent=defaultBtnLabel;}
+   if(sentOk){
+    if(feedback){
+     feedback.hidden=false;
+     feedback.className='message-feedback is-success';
+     feedback.textContent=`Message sent directly to ${targetEmail}. Thank you, ${name}!`;
+    }
+    if(result)result.hidden=true;
+    form.reset();
+   }else{
+    if(text)text.value=compiled;
+    if(result)result.hidden=false;
+    if(status)status.textContent=`Direct delivery isn’t available right now — you can send directly via your email app or copy the text below for ${targetEmail}.`;
    }
   });
   if(copy){
@@ -238,7 +261,6 @@ export function initPersonal(){
    result.hidden=true;
    form.elements.namedItem('message')?.focus();
   });
-  const submitBtn=form.querySelector('button[type=submit]');
   if(submitBtn)submitBtn.disabled=false;
  }
 }

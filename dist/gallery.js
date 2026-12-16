@@ -1,5 +1,6 @@
-import {initOrbit} from './orbit-gallery.js?v=cosmic2026v';
-import {initFlipbook} from './flipbook.js?v=cosmic2026v';
+import {initOrbit} from './orbit-gallery.js?v=cosmic2026aa';
+import {initFlipbook} from './flipbook.js?v=cosmic2026ab';
+import {photoStories} from './content.js?v=cosmic2026aa';
 export function initGallery({photos,cursor,hideCursor=()=>{}}){
  const $=s=>document.querySelector(s),grid=$('#photo-grid'),dialog=$('#lightbox');
  const image=dialog.querySelector('.lightbox-photo img'),count=$('#lightbox-count');
@@ -20,14 +21,19 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
   filtered=photos.map((_,i)=>i).filter(i=>category==='all'||photos[i].category===category);
   // No filter buttons.
   if($('.archive-total'))$('.archive-total').textContent=String(filtered.length).padStart(2,'0');
-  $('.gallery-count').textContent=`${filtered.length} photographs in this collection`;
-  $('.archive-bar>.meta').textContent=`${String(filtered.length).padStart(2,'0')} FRAMES`;
+  if($('.gallery-count'))$('.gallery-count').textContent=`${filtered.length} photographs in this collection`;
+  if($('.archive-bar>.meta'))$('.archive-bar>.meta').textContent=`${String(filtered.length).padStart(2,'0')} FRAMES`;
   orbit.filter(filtered);
  }
  filter('all');
  function show(index){
   const photo=collection[index];if(!photo)return;active=index;image.alt=photo.alt||photo.title;image.src=photo.src;
-  $('#lightbox-title').textContent=photo.title;$('#lightbox-note').textContent=photo.note||'';count.textContent=`${order.indexOf(index)+1} / ${order.length}`;
+  const entry=photoStories?.[photo.id];
+  const metaLine=[entry?.camera||photo.note,photo.categoryLabel].filter(Boolean).join(' · ');
+  $('#lightbox-title').textContent=photo.title;$('#lightbox-note').textContent=metaLine;
+  const storyEl=$('#lightbox-story');
+  if(storyEl){storyEl.textContent=entry?.story||photo.alt||'';storyEl.hidden=!storyEl.textContent;}
+  count.textContent=`${order.indexOf(index)+1} / ${order.length}`;
   dialog.querySelectorAll('.prev-photo,.next-photo').forEach(b=>{b.disabled=order.length<2;});
  }
  function openPhoto(index,list=photos){

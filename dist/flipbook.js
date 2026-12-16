@@ -60,7 +60,7 @@ export function initFlipbook({ photos, onOpen }) {
       <span class="album-running-head" aria-hidden="true">MONOGRAPH VOL. 01 · END</span>
       <div class="album-colophon-inner">
         <span class="meta">END OF ARCHIVE</span>
-        <h3>Life, <em>observed.</em></h3>
+        <h3>Creative <em>gallery.</em></h3>
         <p>${totalPhotos} archival frames photographed across Kathmandu &amp; Nepal on Canon EOS 850D (18–55mm &amp; 55–250mm).</p>
         <div class="album-colophon-sig">Umanga Rimal</div>
         <button type="button" class="album-colophon-reset" data-colophon-cover>Return to cover ↺</button>
@@ -562,7 +562,7 @@ export function initFlipbook({ photos, onOpen }) {
     if (dialog.open) render();
   });
 
-  document.querySelector('[data-open-book]')?.addEventListener('click', () => {
+  const openBookModal = () => {
     lastFocus = document.activeElement;
     clearTurnDom();
     page = 0;
@@ -581,6 +581,10 @@ export function initFlipbook({ photos, onOpen }) {
     dialog.showModal();
     document.body.classList.add('modal-open');
     cover?.focus();
+  };
+
+  document.querySelectorAll('[data-open-book]').forEach(trigger => {
+    trigger.addEventListener('click', openBookModal);
   });
 
   return { turn };
