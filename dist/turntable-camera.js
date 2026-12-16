@@ -2,7 +2,7 @@
 // The same rig moves each part; the fallback preserves the exchange choreography.
 export async function turntableRenderer(THREE){
  const spans={'camera-body':3.4,'lens-kit':2.4,'lens-tele':4.4},atlases={};
- await Promise.all(Object.keys(spans).map(async name=>{const image=new Image();image.src=`./assets/${name}-turntable.webp?v=cosmic2026ac`;await image.decode();atlases[name]=image;}));
+ await Promise.all(Object.keys(spans).map(async name=>{const image=new Image();image.src=`./assets/${name}-turntable.webp?v=cosmic2026ad`;await image.decode();atlases[name]=image;}));
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:true});
  if(!ctx)throw new Error('Canvas unavailable');
  let width=1,height=1,ratio=1;
