@@ -471,14 +471,14 @@ export const colorGrades = [
 
 // Curated camera & behind-the-shot story notes shown inside the frame inspector (#lightbox).
 export const photoStories = {
-  'in-flight': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Tracked mid-flight at 250mm just before sunset; preserved clean negative space so the wing silhouette breathes against the warm sky.' },
-  'by-the-water': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Quiet stillness beside mossy water rocks, waiting for the bird to pause between ripples.' },
-  'crescent': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Handheld telephoto study isolating a razor-thin crescent against deep valley night skies.' },
-  'young-macaque': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Candid eye contact beside weathered stone temple steps around Kathmandu.' },
-  'quiet-watch': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Soft overcast portrait highlighting warm fur texture and calm expression at telephoto compression.' },
-  'passing-by': { camera: 'Canon EOS 850D · EF-S 18–55mm', story: 'Slower shutter panning study capturing Kathmandu rush-hour motion while holding the riders sharp.' },
-  'dashboard-light': { camera: 'Canon EOS 850D · EF-S 18–55mm', story: 'Night cabin study balancing deep dashboard blacks against crisp instrument dial glow.' },
-  'in-motion': { camera: 'Canon EOS 850D · EF-S 18–55mm', story: 'Tail lights streaking through twilight traffic, graded to keep cool greens and punchy reds intact.' },
+  'in-flight': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Tracked mid-flight at 250mm just before sunset; preserved clean negative space so the wing silhouette breathes against the warm sky.' },
+  'by-the-water': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Quiet stillness beside mossy water rocks, waiting for the bird to pause between ripples.' },
+  'crescent': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Handheld telephoto study isolating a razor-thin crescent against deep valley night skies.' },
+  'young-macaque': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Candid eye contact beside weathered stone temple steps around Kathmandu.' },
+  'quiet-watch': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Soft overcast portrait highlighting warm fur texture and calm expression at telephoto compression.' },
+  'passing-by': { camera: 'Canon EOS 850D · EF-S 18–55mm IS STM', story: 'Slower shutter panning study capturing Kathmandu rush-hour motion while holding the riders sharp.' },
+  'dashboard-light': { camera: 'Canon EOS 850D · EF-S 18–55mm IS STM', story: 'Night cabin study balancing deep dashboard blacks against crisp instrument dial glow.' },
+  'in-motion': { camera: 'Canon EOS 850D · EF-S 18–55mm IS STM', story: 'Tail lights streaking through twilight traffic, graded to keep cool greens and punchy reds intact.' },
   'temple-steps': { camera: 'Canon EOS 850D · Kathmandu Heritage', story: 'Afternoon light cutting across carved stone steps as visitors climb toward gilded rooftops.' },
   'golden-rooftops': { camera: 'Canon EOS 850D · Kathmandu Heritage', story: 'Brick facades and tiered golden roofs layered cleanly up a wide courtyards staircase.' },
   'night-rush': { camera: 'Canon EOS 850D · Night Long Exposure', story: 'Intentional zoom/motion light-trail experiment turning city bulbs into radial energy.' },
@@ -492,12 +492,12 @@ export const photoStories = {
   'gold-and-white': { camera: 'Canon EOS 850D · Swoyambhu / Stupa Study', story: 'Warm metallic gold relief balanced cleanly against chalk-white dome plaster.' },
   'two-smiles': { camera: 'Canon EOS 850D · Portrait Session', story: 'Relaxed outdoor candid framed through lush green foliage for clean foreground bokeh.' },
   'beside-the-carved-pillar': { camera: 'Canon EOS 850D · Portrait Session', story: 'Natural backlit rim light wrapping around Newari carved timberwork.' },
-  'wings-detail-1': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Telephoto macro study isolating layered primary wing feathers in soft open light.' },
-  'wings-detail-2': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Focusing on delicate barbule texture and natural contrast across overlapping plumage.' },
-  'wings-of-grandeur': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Full wingspan frozen mid-spread in crisp ambient daylight.' },
-  'wings-close-up': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Tight telephoto portrait emphasizing feather symmetry and sharp eye catchlight.' },
-  'wings-spread': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Open-sky composition highlighting wing extension and clean separation.' },
-  'wings-grandeur-detail': { camera: 'Canon EOS 850D · EF-S 55–250mm IS STM', story: 'Final telephoto feather study emphasizing tonal range from bright highlights into deep slate shadows.' }
+  'wings-detail-1': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Telephoto macro study isolating layered primary wing feathers in soft open light.' },
+  'wings-detail-2': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Focusing on delicate barbule texture and natural contrast across overlapping plumage.' },
+  'wings-of-grandeur': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Full wingspan frozen mid-spread in crisp ambient daylight.' },
+  'wings-close-up': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Tight telephoto portrait emphasizing feather symmetry and sharp eye catchlight.' },
+  'wings-spread': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Open-sky composition highlighting wing extension and clean separation.' },
+  'wings-grandeur-detail': { camera: 'Canon EOS 850D · EF-S 55–250mm IS II', story: 'Final telephoto feather study emphasizing tonal range from bright highlights into deep slate shadows.' }
 };
 
 export const certifications = [

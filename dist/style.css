@@ -4739,58 +4739,88 @@ body.drawer-open {
     gap: 10px !important;
   }
 
-  /* 4. Uncluttered Camera Kit scroll stage on phones */
+  /* 4. Uncluttered Camera Kit scroll stage on phones — copy above, 3D camera + lens centered in the lower middle space */
   .camera-kit {
+    --kit-stage-top: clamp(222px, 31svh, 286px);
     height: calc(100svh + 420px) !important;
-    min-height: 1040px !important;
+    min-height: 1080px !important;
   }
   .kit-sticky {
     height: 100svh !important;
-    min-height: 720px !important;
+    min-height: 760px !important;
   }
   .kit-watermark {
-    font-size: 22vw !important;
-    top: 34px !important;
+    font-size: 21vw !important;
+    top: 74px !important;
     opacity: 0.08;
   }
   .kit-camera-space {
-    top: 44px !important;
-    left: 8% !important;
-    width: 55% !important;
-    height: 175px !important;
+    top: calc(var(--kit-stage-top) + 18px) !important;
+    left: 5% !important;
+    width: 61% !important;
+    height: 244px !important;
   }
   .kit-lens-space {
-    top: 66px !important;
+    top: calc(var(--kit-stage-top) + 58px) !important;
     left: 68% !important;
-    width: 23% !important;
-    height: 112px !important;
+    width: 27% !important;
+    height: 146px !important;
   }
   .parked-lens-label {
-    top: 184px !important;
-    left: 64% !important;
-    width: 30% !important;
-    font-size: 7.5px !important;
+    top: 210px !important;
+    left: 65% !important;
+    width: 32% !important;
+    font-size: 8px !important;
     text-align: center;
   }
   .lens-swipe-surface {
-    height: 235px !important;
+    top: var(--kit-stage-top) !important;
+    bottom: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 296px !important;
   }
   .lens-photo,
   .lens-photo:nth-child(2),
   .lens-photo:nth-child(3),
   .lens-photo:nth-child(4) {
     width: 14% !important;
-    max-width: 64px !important;
+    max-width: 58px !important;
+    padding: 4px !important;
+  }
+  .lens-photo:first-child {
+    left: 2% !important;
+    right: auto !important;
+    top: 10px !important;
+  }
+  .lens-photo:nth-child(2) {
+    left: 2% !important;
+    right: auto !important;
+    top: 186px !important;
+  }
+  .lens-photo:nth-child(3) {
+    right: 2% !important;
+    left: auto !important;
+    top: 10px !important;
+  }
+  .lens-photo:nth-child(4) {
+    right: 2% !important;
+    left: auto !important;
+    top: 186px !important;
   }
   .lens-photo img {
-    height: 54px !important;
+    height: 46px !important;
+  }
+  .lens-photo span {
+    display: none !important;
   }
   .lens-selector {
-    top: 222px !important;
-    padding: 5px 8px !important;
+    top: calc(var(--kit-stage-top) + 300px) !important;
+    padding: 5px 10px !important;
+    gap: 10px !important;
   }
   .kit-copy {
-    top: 274px !important;
+    top: 86px !important;
     left: 4.5% !important;
     right: 4.5% !important;
   }
@@ -5399,4 +5429,116 @@ body.drawer-open {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
+}
+
+/* =========================================================
+   LIGHTBOX 100% ZOOM, PHOTOBOOK CHAPTERS & MODAL ENQUIRE
+   ========================================================= */
+.lightbox-photo img {
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+.lightbox-photo.is-zoomed {
+  overflow: hidden;
+}
+
+.lightbox-photo.is-zoomed img {
+  cursor: zoom-out;
+  transform: scale(2.15);
+  touch-action: none;
+}
+
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lightbox-zoom-btn,
+.modal-enquire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f7f6ef;
+  font: 600 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.lightbox-zoom-btn:hover,
+.lightbox-zoom-btn[aria-pressed="true"] {
+  background: rgba(248, 215, 84, 0.16);
+  border-color: rgba(248, 215, 84, 0.65);
+  color: var(--yellow);
+}
+
+.modal-enquire-btn {
+  border-color: rgba(248, 215, 84, 0.45);
+  color: var(--yellow);
+}
+
+.modal-enquire-btn:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #080a12;
+}
+
+.video-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.video-modal-footer .reel-credits--modal {
+  margin-top: 0;
+}
+
+.album-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 4px 12px;
+  margin-bottom: 6px;
+}
+
+.album-chapters::-webkit-scrollbar {
+  display: none;
+}
+
+.album-chapter {
+  flex: 0 0 auto;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font: 600 10px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.album-chapter:hover {
+  border-color: rgba(248, 215, 84, 0.55);
+  color: #f7f6ef;
+}
+
+.album-chapter.is-active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #080a12;
 }

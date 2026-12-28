@@ -1,10 +1,10 @@
 import {cameraLayout} from './camera-layout.js?v=cosmic2026v';
 import {deviceProfile, cameraInView, initVisibleMotion} from './performance.js?v=cosmic2026v';
 import {initDesk} from './desk.js?v=cosmic2026v';
-import { initGallery } from './gallery.js?v=cosmic2026ab';
-import { initPersonal, initScriptCycling, initBookingModal, initSiteNavigation } from './personal.js?v=cosmic2026aa';
+import { initGallery } from './gallery.js?v=cosmic2026ae';
+import { initPersonal, initScriptCycling, initBookingModal, initSiteNavigation } from './personal.js?v=cosmic2026ae';
 import { initCertifications } from './certifications.js?v=cosmic2026v';
-import { portfolio, lensSets, colorGrades } from './content.js?v=cosmic2026aa';
+import { portfolio, lensSets, colorGrades } from './content.js?v=cosmic2026ae';
 import { initLensGallery } from './lens-gallery.js?v=cosmic2026v';
 import { bootLoader } from './boot-loader.js?v=cosmic2026v';
 import { createCameraRig, smooth } from './camera-rig.js?v=cosmic2026v';

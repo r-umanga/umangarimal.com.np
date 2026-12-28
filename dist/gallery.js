@@ -1,10 +1,27 @@
 import {initOrbit} from './orbit-gallery.js?v=cosmic2026aa';
-import {initFlipbook} from './flipbook.js?v=cosmic2026ab';
-import {photoStories} from './content.js?v=cosmic2026aa';
+import {initFlipbook} from './flipbook.js?v=cosmic2026ae';
+import {photoStories} from './content.js?v=cosmic2026ae';
 export function initGallery({photos,cursor,hideCursor=()=>{}}){
  const $=s=>document.querySelector(s),grid=$('#photo-grid'),dialog=$('#lightbox');
- const image=dialog.querySelector('.lightbox-photo img'),count=$('#lightbox-count');
-  let filtered=photos.map((_,i)=>i),order=[],collection=photos,active=0,lastFocus=null,touch=null;
+ const image=dialog.querySelector('.lightbox-photo img'),count=$('#lightbox-count'),zoomBtn=dialog.querySelector('[data-lightbox-zoom]'),surface=dialog.querySelector('.lightbox-photo');
+  let filtered=photos.map((_,i)=>i),order=[],collection=photos,active=0,lastFocus=null,touch=null,zoomed=false;
+  function setZoom(next,clientX=null,clientY=null){
+   zoomed=Boolean(next);
+   surface.classList.toggle('is-zoomed',zoomed);
+   if(zoomBtn){zoomBtn.setAttribute('aria-pressed',String(zoomed));zoomBtn.textContent=zoomed?'Reset zoom':'Zoom 100%';}
+   if(zoomed&&clientX!==null&&clientY!==null){
+    updateZoomOrigin(clientX,clientY);
+   }else if(!zoomed){
+    image.style.transformOrigin='';
+   }
+  }
+  function updateZoomOrigin(clientX,clientY){
+   const r=image.getBoundingClientRect();
+   if(!r.width||!r.height)return;
+   const x=Math.max(0,Math.min(100,((clientX-r.left)/r.width)*100));
+   const y=Math.max(0,Math.min(100,((clientY-r.top)/r.height)*100));
+   image.style.transformOrigin=`${x.toFixed(1)}% ${y.toFixed(1)}%`;
+  }
  const buttons=[...document.querySelectorAll('[data-filter]')];
  // Category filters removed: show all photos in one unified gallery.
  photos.forEach((photo,index)=>{
@@ -27,7 +44,7 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
  }
  filter('all');
  function show(index){
-  const photo=collection[index];if(!photo)return;active=index;image.alt=photo.alt||photo.title;image.src=photo.src;
+  const photo=collection[index];if(!photo)return;active=index;setZoom(false);image.alt=photo.alt||photo.title;image.src=photo.src;
   const entry=photoStories?.[photo.id];
   const metaLine=[entry?.camera||photo.note,photo.categoryLabel].filter(Boolean).join(' · ');
   $('#lightbox-title').textContent=photo.title;$('#lightbox-note').textContent=metaLine;
@@ -44,11 +61,13 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
  dialog.querySelector('.close-lightbox').addEventListener('click',()=>dialog.close());
  dialog.querySelector('.prev-photo').addEventListener('click',()=>step(-1));dialog.querySelector('.next-photo').addEventListener('click',()=>step(1));
  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}if(e.key==='Escape'){e.preventDefault();dialog.close();}});
- dialog.addEventListener('close',()=>{document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'));if(cursor)document.body.append(cursor);hideCursor();lastFocus?.focus();touch=null;});
+ dialog.addEventListener('close',()=>{setZoom(false);document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'));if(cursor)document.body.append(cursor);hideCursor();lastFocus?.focus();touch=null;});
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
- const surface=dialog.querySelector('.lightbox-photo');
- surface.addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
- surface.addEventListener('touchmove',e=>{if(e.touches.length!==1)touch=null;},{passive:true});
+ image.addEventListener('click',e=>{setZoom(!zoomed,e.clientX,e.clientY);});
+ zoomBtn?.addEventListener('click',()=>{setZoom(!zoomed);});
+ surface.addEventListener('pointermove',e=>{if(zoomed&&e.pointerType!=='touch')updateZoomOrigin(e.clientX,e.clientY);},{passive:true});
+ surface.addEventListener('touchstart',e=>{if(zoomed){touch=null;return;}touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+ surface.addEventListener('touchmove',e=>{if(zoomed&&e.touches.length===1){updateZoomOrigin(e.touches[0].clientX,e.touches[0].clientY);return;}if(e.touches.length!==1)touch=null;},{passive:true});
  surface.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);},{passive:true});
  surface.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
  return {openPhoto,filter};

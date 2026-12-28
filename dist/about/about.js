@@ -1,4 +1,4 @@
-import { initBookingModal, initSiteNavigation } from '../personal.js?v=cosmic2026aa';
+import { initBookingModal, initSiteNavigation } from '../personal.js?v=cosmic2026ae';
 
 document.documentElement.classList.add('js-motion');
 

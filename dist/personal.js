@@ -1,4 +1,4 @@
-import {portfolio,projects,contact} from './content.js?v=cosmic2026aa';
+import {portfolio,projects,contact} from './content.js?v=cosmic2026ae';
 
 const CONSTRUCTION_CONE_SVG=`<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 36H30L26.2 12H21.8L18 36Z" stroke="#f8d754" stroke-width="2" stroke-linejoin="round"/><path d="M20.4 21H27.6M19.2 28.5H28.8" stroke="#f8d754" stroke-width="2" stroke-linecap="round"/><path d="M11 36H37" stroke="#f7f6ef" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
@@ -605,6 +605,16 @@ export function initBookingModal(){
   btn.addEventListener('click',()=>{
    const raw=btn.dataset.bookingService||'';
    const list=raw.split(',').map(s=>s.trim()).filter(Boolean);
+   openModal(list);
+  });
+ });
+ // Booking deep-links inside #lightbox / #video-modal close the active media dialog first.
+ document.querySelectorAll('[data-open-booking-from-modal]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const raw=btn.dataset.bookingService||'';
+   const list=raw.split(',').map(s=>s.trim()).filter(Boolean);
+   const hostDialog=btn.closest('dialog');
+   if(hostDialog&&hostDialog.open)hostDialog.close();
    openModal(list);
   });
  });

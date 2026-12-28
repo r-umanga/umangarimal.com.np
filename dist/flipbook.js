@@ -16,11 +16,12 @@ export function initFlipbook({ photos, onOpen }) {
   const edgeNext = dialog.querySelector('[data-album-edge-next]');
   const closeBtn = dialog.querySelector('[data-album-close]');
   const toCoverBtn = dialog.querySelector('[data-album-tocover]');
+  const chapterButtons = [...dialog.querySelectorAll('[data-album-chapter]')];
 
-  const totalPhotos = photos.length;
+  let activeChapter = 'all';
+  let activePhotos = photos;
   const compact = matchMedia('(max-width:760px)');
   let stride = compact.matches ? 1 : 2;
-  const pageCount = totalPhotos;
   let page = 0;
   let covered = true;
   let busy = false;
@@ -39,12 +40,12 @@ export function initFlipbook({ photos, onOpen }) {
   }
 
   function maxStartPage() {
-    return Math.floor((pageCount - 1) / stride) * stride;
+    return Math.max(0, Math.floor((Math.max(1, activePhotos.length) - 1) / stride) * stride);
   }
 
   function preloadAround(idx) {
     for (let offset = 0; offset < 4; offset++) {
-      const p = photos[idx + offset];
+      const p = activePhotos[idx + offset];
       if (!p) continue;
       const pre = new Image();
       pre.src = p.src || p.thumb;
@@ -56,12 +57,13 @@ export function initFlipbook({ photos, onOpen }) {
     leaf.className = 'album-page album-page--colophon';
     leaf.dataset.page = number;
     leaf.dataset.side = 'right';
+    const chapterLabel = activeChapter === 'all' ? 'Creative gallery.' : `${activeChapter[0].toUpperCase()}${activeChapter.slice(1)} chapter.`;
     leaf.innerHTML = `
       <span class="album-running-head" aria-hidden="true">MONOGRAPH VOL. 01 · END</span>
       <div class="album-colophon-inner">
-        <span class="meta">END OF ARCHIVE</span>
-        <h3>Creative <em>gallery.</em></h3>
-        <p>${totalPhotos} archival frames photographed across Kathmandu &amp; Nepal on Canon EOS 850D (18–55mm &amp; 55–250mm).</p>
+        <span class="meta">${activeChapter === 'all' ? 'END OF ARCHIVE' : 'END OF CHAPTER'}</span>
+        <h3>${chapterLabel.replace('.', '')}<em>.</em></h3>
+        <p>${activePhotos.length} archival frames photographed across Kathmandu &amp; Nepal on Canon EOS 850D (18–55mm &amp; 55–250mm).</p>
         <div class="album-colophon-sig">Umanga Rimal</div>
         <button type="button" class="album-colophon-reset" data-colophon-cover>Return to cover ↺</button>
       </div>
@@ -72,11 +74,11 @@ export function initFlipbook({ photos, onOpen }) {
 
   function makePage(number, sideOverride) {
     const side = sideOverride || (number % 2 ? 'right' : 'left');
-    if (number >= totalPhotos) {
+    if (number >= activePhotos.length) {
       return makeColophonPage(number);
     }
 
-    const photo = photos[number];
+    const photo = activePhotos[number];
     const leaf = document.createElement('div');
     leaf.className = 'album-page album-page-single';
     leaf.dataset.page = number;
@@ -149,16 +151,18 @@ export function initFlipbook({ photos, onOpen }) {
     if (edgeNext) edgeNext.disabled = next ? next.disabled : true;
 
     if (label) {
+      const count = activePhotos.length;
       if (covered) {
-        label.textContent = `${totalPhotos} PLATES · COLLECTOR MONOGRAPH`;
+        const ch = activeChapter === 'all' ? 'COLLECTOR MONOGRAPH' : `${activeChapter.toUpperCase()} CHAPTER`;
+        label.textContent = `${count} PLATES · ${ch}`;
       } else if (stride === 1) {
-        label.textContent = `PLATE ${String(page + 1).padStart(2, '0')} / ${totalPhotos}`;
+        label.textContent = `PLATE ${String(page + 1).padStart(2, '0')} / ${count}`;
       } else {
-        const rightNum = Math.min(page + 2, totalPhotos);
+        const rightNum = Math.min(page + 2, count);
         const range = rightNum > page + 1
           ? `${String(page + 1).padStart(2, '0')}–${String(rightNum).padStart(2, '0')}`
           : String(page + 1).padStart(2, '0');
-        label.textContent = `PLATES ${range} / ${totalPhotos}`;
+        label.textContent = `PLATES ${range} / ${count}`;
       }
     }
     if (stage) stage.setAttribute('aria-busy', String(busy));
@@ -525,7 +529,7 @@ export function initFlipbook({ photos, onOpen }) {
     }
     const button = e.target.closest('[data-photo-index]');
     if (button) {
-      onOpen(Number(button.dataset.photoIndex), photos);
+      onOpen(Number(button.dataset.photoIndex), activePhotos);
     }
   });
 
@@ -562,9 +566,44 @@ export function initFlipbook({ photos, onOpen }) {
     if (dialog.open) render();
   });
 
+  function selectChapter(chapter, openIfCovered = true) {
+    activeChapter = chapter || 'all';
+    activePhotos = activeChapter === 'all' ? photos : photos.filter(p => p.category === activeChapter);
+    if (!activePhotos.length) {
+      activeChapter = 'all';
+      activePhotos = photos;
+    }
+    chapterButtons.forEach(btn => {
+      const selected = btn.dataset.albumChapter === activeChapter;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-selected', String(selected));
+    });
+    page = 0;
+    if (covered && openIfCovered) {
+      render();
+      openCover();
+    } else {
+      render();
+    }
+  }
+
+  chapterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (busy) return;
+      selectChapter(btn.dataset.albumChapter, true);
+    });
+  });
+
   const openBookModal = () => {
     lastFocus = document.activeElement;
     clearTurnDom();
+    activeChapter = 'all';
+    activePhotos = photos;
+    chapterButtons.forEach(btn => {
+      const selected = btn.dataset.albumChapter === 'all';
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-selected', String(selected));
+    });
     page = 0;
     covered = true;
     busy = false;
