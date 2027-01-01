@@ -432,23 +432,11 @@ export const projects = [
 
 export const colorGrades = [
   {
-    id: 'civic',
-    label: '01 / HONDA CIVIC TYPE R',
-    caption: 'HONDA CIVIC TYPE R · WARM CINEMA GRADE',
-    before: 'photos/color/grade-original.webp',
-    after: 'photos/color/grade-after.webp',
-    beforeAlt: 'White Honda Civic Type R surrounded by spectators, before the color edit',
-    afterAlt: 'The same white Honda Civic Type R photograph with the warmer color edit',
-    width: 1800,
-    height: 1208,
-    portrait: false
-  },
-  {
     id: 'egret',
-    label: '02 / CATTLE EGRET IN FLIGHT',
+    label: '01 / CATTLE EGRET IN FLIGHT',
     caption: 'CATTLE EGRET · EF-S 55–250MM · GOLDEN SKY GRADE',
-    before: 'photos/color/egret-original.webp',
-    after: 'photos/color/egret-after.webp',
+    before: 'photos/color/egret-original.webp?v=cosmic2027a',
+    after: 'photos/color/egret-after.webp?v=cosmic2027a',
     beforeAlt: 'Original unedited bird in flight aligned cleanly to the graded crop',
     afterAlt: 'Color-graded cattle egret in flight with warm golden highlight bloom',
     width: 674,
@@ -457,15 +445,27 @@ export const colorGrades = [
   },
   {
     id: 'kingfisher',
-    label: '03 / KINGFISHER PERCHED',
+    label: '02 / KINGFISHER PERCHED',
     caption: 'WHITE-THROATED KINGFISHER · EF-S 55–250MM · TEAL & AMBER GRADE',
-    before: 'photos/color/kingfisher-original.webp',
-    after: 'photos/color/kingfisher-after.webp',
+    before: 'photos/color/kingfisher-original.webp?v=cosmic2027a',
+    after: 'photos/color/kingfisher-after.webp?v=cosmic2027a',
     beforeAlt: 'Original unedited white-throated kingfisher perched on branches, aligned to the graded crop',
     afterAlt: 'Color-graded white-throated kingfisher with boosted cyan plumage and warm morning light',
     width: 818,
     height: 1024,
     portrait: true
+  },
+  {
+    id: 'civic',
+    label: '03 / HONDA CIVIC TYPE R',
+    caption: 'HONDA CIVIC TYPE R · WARM CINEMA GRADE',
+    before: 'photos/color/grade-original.webp?v=cosmic2027a',
+    after: 'photos/color/grade-after.webp?v=cosmic2027a',
+    beforeAlt: 'White Honda Civic Type R surrounded by spectators, before the color edit',
+    afterAlt: 'The same white Honda Civic Type R photograph with the warmer color edit',
+    width: 1800,
+    height: 1208,
+    portrait: false
   }
 ];
 
@@ -480,7 +480,7 @@ export const photoStories = {
   'dashboard-light': { camera: 'Canon EOS 850D · EF-S 18–55mm IS STM', story: 'Night cabin study balancing deep dashboard blacks against crisp instrument dial glow.' },
   'in-motion': { camera: 'Canon EOS 850D · EF-S 18–55mm IS STM', story: 'Tail lights streaking through twilight traffic, graded to keep cool greens and punchy reds intact.' },
   'temple-steps': { camera: 'Canon EOS 850D · Kathmandu Heritage', story: 'Afternoon light cutting across carved stone steps as visitors climb toward gilded rooftops.' },
-  'golden-rooftops': { camera: 'Canon EOS 850D · Kathmandu Heritage', story: 'Brick facades and tiered golden roofs layered cleanly up a wide courtyards staircase.' },
+  'golden-rooftops': { camera: 'Canon EOS 850D · Kathmandu Heritage', story: 'Brick facades and tiered golden roofs layered cleanly up a wide courtyard staircase.' },
   'night-rush': { camera: 'Canon EOS 850D · Night Long Exposure', story: 'Intentional zoom/motion light-trail experiment turning city bulbs into radial energy.' },
   'through-the-arch': { camera: 'Canon EOS 850D · Architectural Framing', story: 'Used a painted courtyard archway as a natural foreground frame around the white stupa dome.' },
   'beneath-the-canopy': { camera: 'Canon EOS 850D · Forest Walk', story: 'Looking straight up through interlocking leaves framing a bright pocket of open sky.' },

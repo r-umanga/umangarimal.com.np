@@ -1,14 +1,14 @@
-import {cameraLayout} from './camera-layout.js?v=cosmic2026v';
-import {deviceProfile, cameraInView, initVisibleMotion} from './performance.js?v=cosmic2026v';
-import {initDesk} from './desk.js?v=cosmic2026v';
-import { initGallery } from './gallery.js?v=cosmic2026ae';
-import { initPersonal, initScriptCycling, initBookingModal, initSiteNavigation } from './personal.js?v=cosmic2026ae';
-import { initCertifications } from './certifications.js?v=cosmic2026v';
-import { portfolio, lensSets, colorGrades } from './content.js?v=cosmic2026ae';
-import { initLensGallery } from './lens-gallery.js?v=cosmic2026v';
-import { bootLoader } from './boot-loader.js?v=cosmic2026v';
-import { createCameraRig, smooth } from './camera-rig.js?v=cosmic2026v';
-import { cameraPose } from './camera-motion.js?v=cosmic2026v';
+import {cameraLayout} from './camera-layout.js?v=cosmic2027a';
+import {deviceProfile, cameraInView, initVisibleMotion} from './performance.js?v=cosmic2027a';
+import {initDesk} from './desk.js?v=cosmic2027a';
+import { initGallery } from './gallery.js?v=cosmic2027a';
+import { initPersonal, initScriptCycling, initBookingModal, initSiteNavigation } from './personal.js?v=cosmic2027a';
+import { initCertifications } from './certifications.js?v=cosmic2027a';
+import { portfolio, lensSets, colorGrades } from './content.js?v=cosmic2027a';
+import { initLensGallery } from './lens-gallery.js?v=cosmic2027a';
+import { bootLoader } from './boot-loader.js?v=cosmic2027a';
+import { createCameraRig, smooth } from './camera-rig.js?v=cosmic2027a';
+import { cameraPose } from './camera-motion.js?v=cosmic2027a';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 // The owner explicitly chose always-on motion on October 2.
@@ -135,14 +135,14 @@ async function initCamera() {
     const {GLTFLoader}=await import('./assets/GLTFLoader.js');
     const load=new GLTFLoader(),assetSuffix=innerWidth<700?'-mobile':'';let loadedBytes=[0,0];
     const read=(url,index)=>load.loadAsync(url,e=>{loadedBytes[index]=e.loaded;boot.progress(.1+.65*Math.min(1,(loadedBytes[0]+loadedBytes[1])/7400000));});
-    let timeout;const models=await Promise.race([Promise.all([read(`./assets/camera-kiri${assetSuffix}.glb`,0),read(`./assets/lens-55-250${assetSuffix}.glb?v=cosmic2026ad`,1)]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Loading fallback')),16000);})]).finally(()=>clearTimeout(timeout));
+    let timeout;const models=await Promise.race([Promise.all([read(`./assets/camera-kiri${assetSuffix}.glb`,0),read(`./assets/lens-55-250${assetSuffix}.glb?v=cosmic2027a`,1)]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Loading fallback')),16000);})]).finally(()=>clearTimeout(timeout));
     parts={body:models[0].scene.getObjectByName('camera-body'),kit:models[0].scene.getObjectByName('lens-kit'),tele:models[1].scene.getObjectByName('lens-tele')};
     if(Object.values(parts).some(p=>!p))throw new Error('Missing camera part');
     for(const part of Object.values(parts))part.traverse(o=>{if(o.isMesh){o.frustumCulled=true;if(o.material.map)o.material.map.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());}});
     stage.dataset.renderer='webgl';
    }catch(error){renderer?.dispose();gl=null;console.warn('Using the camera turntable fallback',error);}
   }
-  if(!gl){const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026ad');renderer=await turntableRenderer(THREE);stage.dataset.renderer='turntable';}
+  if(!gl){const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2027a');renderer=await turntableRenderer(THREE);stage.dataset.renderer='turntable';}
   boot.progress(.85,'Setting the light');
   renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   stage.append(renderer.domElement);
@@ -209,7 +209,7 @@ async function initCamera() {
   }catch(error){
    if(!gl)throw error;
    renderer.domElement.remove();renderer.dispose();gl=null;
-   const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2026ad');renderer=await turntableRenderer(THREE);
+   const {turntableRenderer}=await import('./turntable-camera.js?v=cosmic2027a');renderer=await turntableRenderer(THREE);
    renderer.setPixelRatio(1);stage.append(renderer.domElement);stage.dataset.renderer='turntable';width=0;height=0;sizeDirty=true;
    if(raf){cancelAnimationFrame(raf);raf=0;}draw(performance.now(),true);
   }

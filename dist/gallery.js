@@ -1,9 +1,9 @@
-import {initOrbit} from './orbit-gallery.js?v=cosmic2026aa';
-import {initFlipbook} from './flipbook.js?v=cosmic2026ae';
-import {photoStories} from './content.js?v=cosmic2026ae';
+import {initOrbit} from './orbit-gallery.js?v=cosmic2027a';
+import {initFlipbook} from './flipbook.js?v=cosmic2027a';
+import {photoStories} from './content.js?v=cosmic2027a';
 export function initGallery({photos,cursor,hideCursor=()=>{}}){
  const $=s=>document.querySelector(s),grid=$('#photo-grid'),dialog=$('#lightbox');
- const image=dialog.querySelector('.lightbox-photo img'),count=$('#lightbox-count'),zoomBtn=dialog.querySelector('[data-lightbox-zoom]'),surface=dialog.querySelector('.lightbox-photo');
+ const image=dialog.querySelector('.lightbox-photo img'),count=$('#lightbox-count'),zoomBtn=dialog.querySelector('[data-lightbox-zoom]'),shareBtn=dialog.querySelector('[data-lightbox-share]'),surface=dialog.querySelector('.lightbox-photo');
   let filtered=photos.map((_,i)=>i),order=[],collection=photos,active=0,lastFocus=null,touch=null,zoomed=false;
   function setZoom(next,clientX=null,clientY=null){
    zoomed=Boolean(next);
@@ -51,6 +51,7 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
   const storyEl=$('#lightbox-story');
   if(storyEl){storyEl.textContent=entry?.story||photo.alt||'';storyEl.hidden=!storyEl.textContent;}
   count.textContent=`${order.indexOf(index)+1} / ${order.length}`;
+  if(shareBtn){shareBtn.textContent='Copy link';shareBtn.dataset.photoId=photo.id||'';}
   dialog.querySelectorAll('.prev-photo,.next-photo').forEach(b=>{b.disabled=order.length<2;});
  }
  function openPhoto(index,list=photos){
@@ -65,10 +66,27 @@ export function initGallery({photos,cursor,hideCursor=()=>{}}){
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
  image.addEventListener('click',e=>{setZoom(!zoomed,e.clientX,e.clientY);});
  zoomBtn?.addEventListener('click',()=>{setZoom(!zoomed);});
+ shareBtn?.addEventListener('click',async()=>{
+  const id=shareBtn.dataset.photoId||collection[active]?.id;
+  if(!id)return;
+  const shareUrl=`${location.origin}${location.pathname}?photo=${encodeURIComponent(id)}`;
+  try{
+   await navigator.clipboard.writeText(shareUrl);
+   shareBtn.textContent='Copied!';
+   setTimeout(()=>{if(shareBtn.textContent==='Copied!')shareBtn.textContent='Copy link';},2000);
+  }catch{
+   window.prompt('Copy link to this photograph:',shareUrl);
+  }
+ });
  surface.addEventListener('pointermove',e=>{if(zoomed&&e.pointerType!=='touch')updateZoomOrigin(e.clientX,e.clientY);},{passive:true});
  surface.addEventListener('touchstart',e=>{if(zoomed){touch=null;return;}touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
  surface.addEventListener('touchmove',e=>{if(zoomed&&e.touches.length===1){updateZoomOrigin(e.touches[0].clientX,e.touches[0].clientY);return;}if(e.touches.length!==1)touch=null;},{passive:true});
  surface.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);},{passive:true});
  surface.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ const initialPhotoId=new URLSearchParams(location.search).get('photo');
+ if(initialPhotoId){
+  const idx=photos.findIndex(p=>p.id===initialPhotoId);
+  if(idx>=0)setTimeout(()=>openPhoto(idx,photos),50);
+ }
  return {openPhoto,filter};
 }

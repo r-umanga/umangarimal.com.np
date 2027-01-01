@@ -1,4 +1,4 @@
-import { certifications } from './content.js?v=cosmic2026v';
+import { certifications } from './content.js?v=cosmic2027a';
 
 export function initCertifications() {
   const grid = document.getElementById('cert-grid');
